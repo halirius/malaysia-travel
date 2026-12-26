@@ -10,7 +10,15 @@
   <link rel="stylesheet" href="album.css">
   <link rel="stylesheet" href="before.css">
   <link rel="stylesheet" href="kota.css">
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="planner.css">
   <script defer src="album.js"></script>
+  <script defer src="assets/leaflet/leaflet.js"></script>
+  <script defer src="basemap.js"></script>
+  <script defer src="places.js"></script>
+  <script defer src="planner.js"></script>
+  <link rel="stylesheet" href="journal.css">
+  <script defer src="journal.js"></script>
 </head>
 <body>
   <main id="journey">
@@ -28,31 +36,18 @@
           </ol>
         </nav>
       </header>
+      <button class="menu-tab" type="button" aria-haspopup="dialog" aria-controls="travel-menu"
+              aria-label="打开旅行菜单" aria-expanded="false" title="打开旅行菜单"></button>
       <div class="heading">
         <p class="country" lang="en">Malaysia</p>
         <h1 id="title">马来西亚旅行手记</h1>
         <p class="tagline">从亚庇的落日，到仙本那的海</p>
       </div>
       <footer>
-        <div class="location">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-            <circle cx="12" cy="10" r="2.75"/>
-          </svg>
-          <div>沙巴 · 亚庇<small lang="en">Kota Kinabalu, Sabah</small></div>
-        </div>
         <a class="down" href="#album" aria-label="向下翻阅旅行相册">
           <span>往下翻阅</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg>
         </a>
-        <div class="dates">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2.5" y="5" width="19" height="16" rx="3"/>
-            <path d="M7 3v4m10-4v4M3 10h18"/>
-          </svg>
-          <span>05.02 — 05.09</span>
-          <span class="duration">8 天 7 晚</span>
-        </div>
       </footer>
     </section>
     <section id="album" aria-labelledby="album-title">
@@ -73,6 +68,147 @@
       </div>
     </section>
   </main>
+  <dialog id="travel-menu" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <b lang="en">MYS</b>
+      <h2 id="menu-title">旅行菜单</h2>
+      <button type="button" aria-label="收起旅行菜单" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="旅行功能">
+      <details open>
+        <summary>
+          <span aria-hidden="true">01</span>查看旅行手记
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg>
+        </summary>
+        <a href="#before">出发前<small lang="en">Before you go</small></a>
+        <a href="#kk">亚庇<small lang="en">Kota Kinabalu</small></a>
+        <a href="#semporna">仙本那<small lang="en">Semporna</small></a>
+        <a href="#kuala-lumpur">吉隆坡<small lang="en">Kuala Lumpur</small></a>
+        <a href="#album">五月影集<small lang="en">Photo Journal</small></a>
+      </details>
+      <a class="plan-entry" href="#planner">
+        <span aria-hidden="true">02</span>规划我的行程
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg>
+      </a>
+      <a class="plan-entry" href="#journal">
+        <span aria-hidden="true">03</span>制作同款手记
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg>
+      </a>
+    </nav>
+  </dialog>
+  <main id="journal" class="guide-page city-guide" data-title="制作同款手记">
+    <header class="plan-head tools">
+      <a href="#cover"><b>MYS</b> 返回封面</a>
+      <button id="journal-print">导出 PDF ↗</button>
+    </header>
+    <div class="hero">
+      <img src="assets/rolls/2-6.webp" loading="lazy" alt="手记封面">
+      <div class="hero-title">
+        <p lang="en" data-field="英文地名">Malaysia</p>
+        <h1 data-field="手记标题">我的旅行手记</h1>
+      </div>
+      <button class="credit tools" data-do="cover"><svg aria-hidden="true"><use href="#camera"/></svg>更换封面</button>
+    </div>
+    <div class="lead"><p data-field="写一句旅行序言"></p></div>
+    <p class="tools hint">点击文字即可编辑。照片仅在本页使用，刷新前请导出，打印时选择「另存为 PDF」。</p>
+    <div id="journal-days"></div>
+    <button class="tools add-day" data-do="day">＋ 添加一天</button>
+    <input id="journal-files" type="file" accept="image/*" hidden>
+    <template id="journal-day">
+      <section class="note">
+        <div class="heading">
+          <p class="kicker" data-field="日期　/　地点"></p>
+          <h2 data-field="这一天的标题"></h2>
+          <p data-field="写下当天的印象"></p>
+          <button class="tools remove" data-do="drop-day">删除这一天</button>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule"></ol>
+          <button class="tools" data-do="stop">＋ 添加时间点</button>
+        </div>
+      </section>
+    </template>
+    <template id="journal-stop">
+      <li>
+        <time data-field="时间"></time>
+        <h3 data-field="去了哪里？"></h3>
+        <p data-field="写下你想记住的细节……"></p>
+        <div class="pictures"></div>
+        <div class="tools actions">
+          <button data-do="photos">＋ 上传照片</button>
+          <button class="remove" data-do="drop-stop">删除时间点</button>
+        </div>
+      </li>
+    </template>
+    <template id="journal-picture">
+      <figure>
+        <img alt="手记照片">
+        <div class="tools"><button data-do="replace">替换</button><button data-do="remove">移除</button></div>
+        <figcaption data-field="添加照片说明"></figcaption>
+      </figure>
+    </template>
+  </main>
+  <main id="planner" data-title="规划我的行程" aria-labelledby="plan-title">
+    <header class="plan-head">
+      <a href="#cover"><b>MYS</b> 马来西亚旅行手记</a>
+      <a href="#cover">←　返回封面</a>
+    </header>
+    <div class="plan-heading">
+      <h1 id="plan-title">规划我的行程</h1>
+      <nav aria-label="切换城市" id="plan-cities">
+        <button data-city="kk">亚庇</button>
+        <button data-city="sp">仙本那</button>
+        <button data-city="kl">吉隆坡</button>
+      </nav>
+    </div>
+    <div class="plan-layout">
+      <section class="plan-canvas" aria-label="地点地图">
+        <div id="plan-map" aria-label="可缩放的旅行地图"></div>
+        <div id="plan-filters" role="group" aria-label="按类型筛选">
+          <button data-kind="all" aria-pressed="true">全部</button>
+          <button data-kind="spot">景点</button>
+          <button data-kind="food">餐饮</button>
+          <button data-kind="port">码头</button>
+        </div>
+        <div class="map-tools">
+          <button id="plan-fit" aria-label="查看地图全貌" title="查看地图全貌">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </button>
+          <button id="plan-in" aria-label="放大地图">+</button>
+          <button id="plan-out" aria-label="缩小地图">−</button>
+        </div>
+      </section>
+      <section class="plan-side" aria-label="地点和行程">
+        <div class="plan-tabs">
+          <button id="explore-tab" aria-pressed="true">探索地点</button>
+          <button id="route-tab" aria-pressed="false">我的行程 <span id="route-count">0</span></button>
+        </div>
+        <ol id="plan-list"></ol>
+        <p id="plan-note" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <dialog id="place-card" aria-labelledby="card-title">
+    <div class="card-photo">
+      <img id="card-img" alt="">
+      <button type="button" aria-label="关闭地点详情" autofocus>×</button>
+      <div id="card-credit"></div>
+    </div>
+    <div class="card-copy">
+      <div id="card-type"></div>
+      <h2 id="card-title"></h2>
+      <p id="card-about"></p>
+      <h3>旅行提示</h3>
+      <p id="card-tip"></p>
+      <div id="card-refs"></div>
+      <div class="card-actions">
+        <a id="red-search" target="_blank" rel="noopener noreferrer">小红书搜攻略 ↗</a>
+        <button id="card-add"></button>
+      </div>
+    </div>
+  </dialog>
   <dialog id="viewer" aria-labelledby="place">
     <div class="album-bar">
       <button class="back" autofocus>← &nbsp; 返回影集</button>
@@ -1043,12 +1179,84 @@
     </footer>
   </div>
   <script>
+    const menuTab = document.querySelector('.menu-tab');
+    const travelMenu = document.getElementById('travel-menu');
+    function openMenu() {
+      if (travelMenu.open) return;
+      travelMenu.showModal();
+      menuTab.setAttribute('aria-expanded', 'true');
+    }
+    menuTab.addEventListener('click', openMenu);
+    // 触屏轻触已由 pointerup 响应，避免合成的点击落到刚展开的手记链接上。
+    menuTab.addEventListener('touchend', event => {
+      if (event.cancelable && travelMenu.open) event.preventDefault();
+    }, { passive: false });
+    travelMenu.addEventListener('close', () => menuTab.setAttribute('aria-expanded', String(travelMenu.open)));
+    travelMenu.addEventListener('click', event => {
+      const outside = event.target === travelMenu && event.clientX >= travelMenu.getBoundingClientRect().right;
+      if (outside || event.target.closest('a, .menu-head button')) travelMenu.close();
+    });
+
+    // 横向拖动拉手或侧栏，纵向滑动仍交给浏览器滚动。
+    for (const handle of [menuTab, travelMenu]) {
+      const opening = handle === menuTab;
+      let dragged = false;
+      // 拖动结束时浏览器仍可能合成一次点击，保留键盘触发的点击。
+      handle.addEventListener('click', event => {
+        if (dragged && event.detail) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+      handle.addEventListener('pointerdown', start => {
+        if (!start.isPrimary || start.button !== 0) return;
+        dragged = false;
+        if (start.clientX > handle.getBoundingClientRect().right) return;
+        const gesture = new AbortController();
+        const options = { signal: gesture.signal };
+        let distance = 0;
+        function finish(event) {
+          if (event.pointerId !== start.pointerId) return;
+          gesture.abort();
+          if (!dragged) {
+            // 快速滑动后的一次轻触，移动浏览器可能只发出 pointerup。
+            if (opening && event.type === 'pointerup' && event.pointerType === 'touch' &&
+                Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) < 7) openMenu();
+            return;
+          }
+          const commit = event.type === 'pointerup' && distance > 44;
+          travelMenu.style.removeProperty('--drag');
+          travelMenu.classList.remove('dragging');
+          if (opening !== commit) travelMenu.close();
+        }
+        window.addEventListener('pointermove', event => {
+          if (event.pointerId !== start.pointerId) return;
+          distance = (event.clientX - start.clientX) * (opening ? 1 : -1);
+          if (!dragged) {
+            if (Math.abs(event.clientY - start.clientY) > Math.abs(distance) + 6) return gesture.abort();
+            if (distance < 7) return;
+            handle.setPointerCapture(start.pointerId);
+            if (opening) openMenu();
+            dragged = true;
+            travelMenu.classList.add('dragging');
+          }
+          const width = travelMenu.offsetWidth;
+          const x = opening ? distance - width : -distance;
+          travelMenu.style.setProperty('--drag', Math.max(-width, Math.min(0, x)) + 'px');
+        }, options);
+        window.addEventListener('pointerup', finish, options);
+        window.addEventListener('pointercancel', finish, options);
+      });
+    }
+
     const homeTitle = document.title;
     const theme = document.querySelector('meta[name="theme-color"]');
     function syncPage() {
-      const guide = document.getElementById(location.hash.slice(1))?.closest('.guide-page');
+      const guide = document.getElementById(location.hash.slice(1))?.closest('.guide-page, #planner');
       document.title = guide ? guide.dataset.title + ' · 马来西亚旅行手记' : homeTitle;
       theme.content = guide ? '#fbfaf7' : '#131d41';
+      travelMenu.close();
+      document.querySelector('#place-card').close();
       document.querySelector('#viewer').close();
     }
     window.addEventListener('hashchange', syncPage);

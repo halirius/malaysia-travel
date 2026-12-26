@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" preserveAspectRatio="none">
+  <title>亚庇与环滩岛方位示意，按旅行笔记绘制</title>
+  <defs>
+    <linearGradient id="sea" x2=".86" y2=".74">
+      <stop stop-color="#bddde7"/><stop offset="1" stop-color="#dff3f0"/>
+    </linearGradient>
+    <pattern id="waves" width="88" height="66" patternUnits="userSpaceOnUse">
+      <path d="M8 15q4 3 8 0t8 0m24 29q4 3 8 0t8 0" stroke="#fff" stroke-width="1.1" fill="none" opacity=".6"/>
+    </pattern>
+    <path id="coast" d="M639-10Q602 4 590 19T552 30L535 24 522 36 526 47Q532 60 508 68L491 80 497 91 481 106 477 119 459 137 467 145 453 161 440 162 444 177 431 188 421 185 402 197 401 213 388 215Q375 211 383 202L377 193 361 205 362 223Q350 236 332 233L328 243Q328 252 346 257L366 270 368 280 358 293Q352 320 348 327T351 351Q355 366 341 384L322 405 317 436"/>
+    <path id="island" d="M100 84q9-10 17-8l9-5 16 2 13 9-3 10-14 7-16 2-14-4z"/>
+    <path id="hills" d="M507 445c59-67 10-84 39-119s97-21 107-85 62-48 90-91 10-82 82-95"/>
+    <g id="ridge" fill="none" stroke="#b7c4a1" stroke-width=".9">
+      <use href="#hills"/><use href="#hills" x="6" y="3"/><use href="#hills" x="11" y="7"/>
+      <use href="#hills" x="14" y="11"/><use href="#hills" x="20" y="14"/>
+    </g>
+    <g id="reef" stroke-linejoin="round">
+      <use href="#coast"/><use href="#island"/>
+      <path d="M253-5l7 15 32 1 21 22 23-8 26 2 9-9 18 9 18-12 6-20M116 157q10-13 22-5l17 6-4 6-26 3zM216 195l10-3 14 7-4 6-19 1z"/>
+    </g>
+  </defs>
+  <rect width="800" height="430" fill="url(#sea)"/>
+  <rect width="800" height="430" fill="url(#waves)"/>
+  <g fill="none">
+    <use href="#reef" stroke="#93c8d4" stroke-width="34" opacity=".34"/>
+    <use href="#reef" stroke="#e5faf5" stroke-width="31" opacity=".55"/>
+    <use href="#reef" stroke="#88bfcd" stroke-width="14" opacity=".38"/>
+    <use href="#reef" stroke="#fff" stroke-width="12" opacity=".52"/>
+  </g>
+  <use href="#reef" fill="#d4e1c1" stroke="#91babe" stroke-width="1.5"/>
+  <path d="M639-10H810V440H317L317 436 322 405 341 384Q355 366 351 351T348 327Q352 320 358 293L368 280 366 270 346 257Q328 252 328 243L332 233Q350 236 362 223L361 205 377 193 383 202Q375 211 388 215L401 213 402 197 421 185 431 188 444 177 440 162 453 161 467 145 459 137 477 119 481 106 497 91 491 80 508 68Q532 60 526 47L522 36 535 24 552 30Q578 34 590 19T639-10" fill="#f3f0e5"/>
+  <path d="M810 42C692 75 756 157 644 182S638 301 560 314 544 382 489 442H810Z" fill="#e1e7d1"/>
+  <path d="M800 220Q775 253 721 248C648 245 710 385 623 372Q571 366 555 430H800Z" fill="#d5e1c4"/>
+  <g opacity=".68">
+    <use href="#ridge" x="-86" y="-63"/><use href="#ridge" x="-52" y="-26"/>
+    <use href="#ridge"/><use href="#ridge" x="24" y="21"/>
+    <use href="#ridge" x="57" y="41"/><use href="#ridge" x="106" y="82"/>
+    <use href="#ridge" x="157" y="120"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M420 192q38 4 58-17t47-1q28 25 53 6c28-19 53 6 30 26s-5 44 11 49q16 5 5 25l-28 47q-6 18 4 26t-5 33l-34 52" stroke="#abd6e1" stroke-width="6"/>
+    <g stroke="white" stroke-width="3">
+      <path d="M398 440l50-122 86-96 22-103 40-57L694-5M363 350l41-113 86-106 47-69 37-20 58 18 31 34 76-1L791 38M396 292l66 21 105-10 66 36 34 95"/>
+      <path d="M443 437l17-57 43-76 40-35 83-78 97-21L800 116M382 257l23 8 48-39 109-19 98-82L701-7"/>
+      <path d="M458 159l68 60M439 181l79 54M481 113l74 38M490 100l73 36M502 81l78 33M517 167l42-65 24-17 45-61"/>
+    </g>
+    <path d="M371 438l41-99 16-74 3-45 81-98 32-39 21-34 40-8 64-47M429 257l89-42 68-90 48-39L655-5M362 276l77 10 39 21 132 38" stroke="#e6d7b9" stroke-width="7"/>
+    <path d="M371 438l41-99 16-74 3-45 81-98 32-39 21-34 40-8 64-47M429 257l89-42 68-90 48-39L655-5M362 276l77 10 39 21 132 38" stroke="#fffdf8" stroke-width="4"/>
+    <use href="#coast" stroke="#91babe" stroke-width="1.5"/>
+    <path d="M398 313l-33 96" stroke="#c1c5bc" stroke-width="17"/>
+    <path d="M398 313l-33 96" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M495 91C368 144 238 53 128 90" stroke="#367a9b" stroke-width="2.6" stroke-dasharray="6 8"/>
+    <g transform="translate(315 84)" stroke="#29557e" stroke-width="1.9" fill="#fffcf2">
+      <path d="M-22 3h43l-9 10h-26Z M0-26V0h-19Z"/><path d="M4-22V0h13Z" fill="#b44642"/>
+      <path d="M-22 15q5-4 11 0t11 0 11 0 11 0" fill="none"/>
+    </g>
+  </g>
+  <g font-family="Georgia, serif" fill="#477790" text-anchor="middle">
+    <text x="168" y="288" font-size="18" font-style="italic" letter-spacing="2">South China Sea</text>
+    <text x="689" y="329" font-size="16" letter-spacing="6" fill="#76856a">SABAH</text>
+  </g>
+  <g transform="translate(756 46)" fill="#3a4b53">
+    <text y="-17" fill="inherit" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="13">N</text>
+    <path d="M0-10 8 15 0 10-8 15Z" fill="#fffdf3" stroke="#3a4b53" stroke-width="1.5"/>
+    <path d="M0-10 0 10-8 15Z"/>
+  </g>
+</svg>

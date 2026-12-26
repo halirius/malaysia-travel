@@ -129,13 +129,33 @@ const viewer = $('#viewer');
 const total = rolls.reduce((n, roll) => n + roll.frames.length, 0);
 $('#totals').textContent = 'MAY 2026   /   ' + pad(rolls.length) + ' ROLLS   /   ' + total + ' FRAMES';
 
+const album = $('#album');
+const intro = album.querySelector('.intro');
+let revealStart;
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    entry.target.classList.add('visible');
-    reveal.unobserve(entry.target);
+    const item = entry.target;
+    if (item === album) {
+      // 只有回到封面才重置，浏览影集和查看大图时不打断动画。
+      if (entry.intersectionRatio < .01) {
+        album.querySelectorAll('.visible').forEach(el => el.classList.remove('visible'));
+        revealStart = undefined;
+      }
+      continue;
+    }
+    if (!entry.intersectionRatio || item.classList.contains('visible')) continue;
+    revealStart ??= entry.time;
+    if (item !== intro) {
+      // 缓慢滚动时，刚进入视野的照片带无需再等前面的行播完。
+      const delay = 320 + Number(item.dataset.row) * 115 - (entry.time - revealStart);
+      item.style.setProperty('--delay', Math.max(0, delay) + 'ms');
+    }
+    item.classList.add('visible');
   }
-});
+}, { threshold: [0, .01] });
+reveal.observe(album);
+reveal.observe(intro);
+album.classList.add('staged');
 
 // 滚动区域与两侧控制分离，照片经过鼠标时不会中断滑动。
 function enablePreview(row) {
@@ -195,7 +215,7 @@ rolls.forEach((roll, r) => {
   row.id = roll.id;
   row.className = 'roll';
   row.style.setProperty('--accent', roll.color);
-  row.style.setProperty('--row', r);
+  row.dataset.row = r;
   row.innerHTML = `
     <button class="roll-label" aria-label="打开${roll.name}相册">
       <b>${number}</b><span>${roll.name}</span>

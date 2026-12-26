@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" preserveAspectRatio="none">
+  <title>吉隆坡市区方位示意，按行前笔记绘制</title>
+  <defs>
+    <pattern id="blocks" width="72" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+      <rect width="72" height="52" fill="#fbf8f2"/>
+      <rect x="2" y="2" width="43" height="29" rx="3" fill="#eee6d8"/>
+      <rect x="48" y="2" width="22" height="29" rx="3" fill="#efe9db"/>
+      <rect x="2" y="34" width="68" height="16" rx="3" fill="#f1ebdf"/>
+    </pattern>
+    <pattern id="lanes" width="60" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <rect width="60" height="46" fill="#fffcf7"/>
+      <rect x="2" y="2" width="16" height="42" rx="2" fill="#ede5d9"/>
+      <rect x="21" y="2" width="37" height="20" rx="2" fill="#eee6d7"/>
+      <rect x="21" y="25" width="37" height="19" rx="2" fill="#f2ece0"/>
+    </pattern>
+    <path id="roads" d="M-10 26L143 89 207 105 318 63 359 33 461 10 559 42 716-14M-7 349L122 306 230 289 342 314 396 350 561 322 704 362 812 332M123 454 213 230 255 168 270 14M473 457 490 379 537 313 561 248 474 133 641 78 804 99M-16 276Q118 263 212 230L347 244 475 134 404 25 389-12M198-7 217 103 389 166 496 276 696 226 818 144M-5 399 132 409 353 365 490 379 599 410 719 412 806 390"/>
+    <path id="arteries" d="M-8 122L42 132 95 111 146 119 171 144 188 218 313 399 374 451M401-12 378 72 401 143 478 213 585 264 688 178 805 118M351 440 366 381 347 332 355 254 398 191 577 122 699 83 816 94M806 283 687 280 544 320 436 259 310 269 181 231 41 241-5 262"/>
+    <g id="tower" fill="#f4f5ee" stroke="#485d69" stroke-linejoin="round" stroke-width="1.8">
+      <path d="M-12 0v-48h3v-22h3v-13h3v-9l3-9 3 9v9h3v13h3v22h3V0Z"/>
+      <path d="M0-101v-13M-14-6h28M-14-13h28M-14-20h28M-14-27h28M-14-34h28M-14-41h28M-13-48h26M-10-53h20M-10-59h20M-10-65h20M-8-70H8M-6-76H6M-4-83h8"/>
+      <path d="M4 0v-47h-2v-35" fill="none" opacity=".65"/>
+    </g>
+    <g id="trees">
+      <circle cx="2" cy="4" r="8" fill="#b6cf9e"/><circle cx="11" cy="-4" r="9" fill="#a6c18e"/>
+      <circle cx="18" cy="6" r="7" fill="#c3d8ae"/>
+    </g>
+  </defs>
+  <rect width="800" height="430" fill="url(#blocks)"/>
+  <path d="M350 430l3-136 74-109 196 62L800 156v274ZM0 0h175l-42 114 33 129L0 270Z" fill="url(#lanes)"/>
+  <g fill="#dbe4c8">
+    <path d="M0 254q61-5 82 49l43 57-66 75H0ZM238 142l51-31 49 19 31 50-36 44-62-15-33-22Z"/>
+    <path d="M621-10l12 56 74 9 55-22 42 4v-47ZM692 315l81-15 27 17v78l-91-21Z"/>
+    <path d="M93 147l27-5 17 61-36 7Z" fill="#b6d29f"/>
+  </g>
+  <path d="M-4 192q65-10 86 14t70 12M132-8c-4 66 61 79 33 135s9 56-14 96-6 56-33 83-8 44-46 71-29 44-37 61" stroke="#acd5df" stroke-width="13" fill="none"/>
+  <path d="M481 144l106-39 42 13 36 45-61 65-65 1-42-34Z" fill="#c8dcb4"/>
+  <path d="M530 188q1-27 18-21t33-1q22-5 24 9t-16 22q-56 23-59-9" fill="#92c9d8"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#roads" stroke="#fff" stroke-width="6"/>
+    <use href="#arteries" stroke="#e5d1b0" stroke-width="10"/>
+    <use href="#arteries" stroke="#fffaf1" stroke-width="6"/>
+    <path d="M319-5L301 67Q301 84 319 90L399 125Q425 136 433 166L472 247Q477 260 494 266L527 282Q545 292 534 325L518 366Q513 381 491 386L357 415 271 441" stroke="#a46b56" stroke-width="5"/>
+    <path d="M319-5L301 67Q301 84 319 90L399 125Q425 136 433 166L472 247Q477 260 494 266L527 282Q545 292 534 325L518 366Q513 381 491 386L357 415 271 441" stroke="#fff3d6" stroke-width="2" stroke-dasharray="5 5"/>
+  </g>
+  <use href="#trees" x="260" y="156"/><use href="#trees" x="327" y="172"/>
+  <use href="#trees" x="565" y="142"/><use href="#trees" x="609" y="148"/>
+  <use href="#trees" x="552" y="211"/><use href="#trees" x="49" y="317"/>
+  <use href="#trees" x="722" y="337"/><use href="#trees" x="678" y="28"/>
+  <g transform="translate(434 130)">
+    <path d="M-26-49H26v6H-26zm0 26 26-21 26 21" fill="#fff" stroke="#485d69" stroke-width="2"/>
+    <use href="#tower" x="-21"/><use href="#tower" x="21"/>
+  </g>
+  <g transform="translate(307 201)" stroke="#685d57" stroke-width="2" fill="#fffcf3">
+    <path d="M0-75v-28M-5 0l3-70h4L5 0Z"/>
+    <path d="M-14-74h28l-5 16H-9Z" fill="#cd8261"/>
+    <path d="M-12-67h24M-9-80H9v5H-9Z"/>
+    <path d="M-13 0l6-9H7l6 9Z"/>
+  </g>
+  <g transform="translate(503 268) rotate(26)" stroke="#4f5963" stroke-width="1.8">
+    <rect x="-30" y="-11" width="60" height="20" rx="7" fill="#fff"/>
+    <path d="M-30 1h60v4h-60z" fill="#c96040" stroke="none"/>
+    <path d="M-24-7h11v5h-11Zm16 0H3v5H-8Zm16 0h16v5H8Z" fill="#6a8998"/>
+  </g>
+  <g transform="translate(760 48)" fill="#384555">
+    <text y="-17" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold">N</text>
+    <path d="M0-10 8 15 0 10-8 15Z" fill="#fff" stroke="#384555" stroke-width="1.5"/>
+    <path d="M0-10 0 10-8 15Z"/>
+  </g>
+</svg>

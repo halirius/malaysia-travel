@@ -22,31 +22,12 @@ button {
 .route { white-space: nowrap; }
 .route :is(a,button) { padding-block: 8px; }
 .route :is(a,button):hover, .down:hover { color: #f4ff35; }
-.cover footer { position: relative; }
-.down {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: grid;
-  justify-items: center;
-  font-size: .92em;
-  letter-spacing: .15em;
-  gap: 4px;
-  padding: 10px;
-}
-.down svg { transition: transform .25s; }
-.down:hover svg { transform: translateY(4px); }
 @media (max-width: 850px) {
   .route li + li::before { width: 1.5em; margin-inline: .75em; }
 }
 @media (max-width: 680px) {
   .route { font-size: clamp(13px, 3.7vw, 16px); }
   .route li + li::before { width: 3vw; margin-inline: 1.55vw; }
-  .down span { display: none; }
-  .down svg { width: 24px; height: 24px; }
-}
-@media (max-width: 410px) {
-  .down { bottom: 100%; }
 }
 
 /* 照片索引 */
@@ -181,16 +162,31 @@ button {
   .thumb:hover img, .thumb:focus-visible img { scale: 1.08; }
   .pan:hover { background: linear-gradient(to left, #080b10a6, transparent); }
 }
+/* 标题、横线和照片带分批入场，横向滚动不重播。 */
 @media (prefers-reduced-motion: no-preference) {
-  .visible .thumb img {
-    animation: reveal .55s cubic-bezier(.25,.65,.25,1) backwards;
-    animation-delay: calc(var(--row) * .095s + var(--i) * .034s);
+  #album.staged :is(.intro, .roll):not(.visible) { opacity: 0; }
+  .intro.visible :is(#album-title, #totals, .subtitle, #chapters),
+  .roll.visible .roll-label {
+    animation: album-rise .48s cubic-bezier(.2,.65,.3,1) backwards;
   }
+  .intro.visible #totals { animation-delay: .14s; }
+  .intro.visible .subtitle { animation-delay: .18s; }
+  .intro.visible .subtitle::before {
+    transform-origin: left;
+    animation: album-line .44s .18s ease-out backwards;
+  }
+  .intro.visible #chapters { animation-delay: .68s; }
+  .roll.visible .roll-label { animation-delay: var(--delay); }
+  .roll.visible .thumb:nth-child(-n+5) img {
+    animation: photo-in .42s ease-out backwards;
+    animation-delay: calc(var(--delay) + 90ms + var(--i) * 90ms);
+  }
+  .roll.visible .pan { animation: edge-in .25s calc(var(--delay) + .6s) backwards; }
 }
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(18%) scale(.98); }
-  to { opacity: 1; transform: none; }
-}
+@keyframes album-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes album-line { from { transform: scaleX(0); } }
+@keyframes photo-in { from { opacity: 0; transform: translateX(6%); } }
+@keyframes edge-in { from { opacity: 0; } }
 @media (max-width: 960px), (max-aspect-ratio: 1/1) {
   .collection { display: block; }
   .intro { position: static; min-height: 0; height: auto; max-height: none; padding: 0 0 5vh; }
