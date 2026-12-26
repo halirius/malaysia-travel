@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131d41">
+  <title>马来西亚旅行手记 · 亚庇、仙本那、吉隆坡</title>
+  <meta name="description" content="五月的八天七晚，从亚庇到仙本那，再到吉隆坡。">
+  <link rel="stylesheet" href="cover.css">
+  <link rel="stylesheet" href="album.css">
+  <link rel="stylesheet" href="before.css">
+  <link rel="stylesheet" href="kota.css">
+  <script defer src="album.js"></script>
+</head>
+<body>
+  <main id="journey">
+    <section class="cover" id="cover" aria-labelledby="title">
+      <img class="sunset" src="assets/kota-kinabalu.webp" width="2048" height="1366"
+           alt="亚庇海边的傍晚，紫红色晚霞映在海上，帆船停在远处的岛屿旁。" fetchpriority="high">
+      <header>
+        <div class="brand"><b lang="en">MYS</b><span>马来西亚旅行手记</span></div>
+        <nav aria-label="旅行路线">
+          <ol class="route">
+            <li><a href="#before">出发前</a></li>
+            <li><a href="#kk">亚庇</a></li>
+            <li><a href="#semporna">仙本那</a></li>
+            <li><a href="#kuala-lumpur">吉隆坡</a></li>
+          </ol>
+        </nav>
+      </header>
+      <div class="heading">
+        <p class="country" lang="en">Malaysia</p>
+        <h1 id="title">马来西亚旅行手记</h1>
+        <p class="tagline">从亚庇的落日，到仙本那的海</p>
+      </div>
+      <footer>
+        <div class="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="2.75"/>
+          </svg>
+          <div>沙巴 · 亚庇<small lang="en">Kota Kinabalu, Sabah</small></div>
+        </div>
+        <a class="down" href="#album" aria-label="向下翻阅旅行相册">
+          <span>往下翻阅</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 9 8 8 8-8"/></svg>
+        </a>
+        <div class="dates">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="5" width="19" height="16" rx="3"/>
+            <path d="M7 3v4m10-4v4M3 10h18"/>
+          </svg>
+          <span>05.02 — 05.09</span>
+          <span class="duration">8 天 7 晚</span>
+        </div>
+      </footer>
+    </section>
+    <section id="album" aria-labelledby="album-title">
+      <div class="album-bar">
+        <span lang="en">MYS &nbsp; / &nbsp; PHOTO JOURNAL</span>
+        <a href="#cover">回到封面 &nbsp; ↑</a>
+      </div>
+      <div class="collection">
+        <div class="intro">
+          <div>
+            <p class="micro" id="totals"></p>
+            <h2 id="album-title" lang="en">MALAYSIA <span>ROLLS</span></h2>
+            <p class="subtitle">马来西亚 · 五月影集</p>
+          </div>
+          <nav id="chapters" aria-label="按地点浏览相册"></nav>
+        </div>
+        <div id="rolls"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="viewer" aria-labelledby="place">
+    <div class="album-bar">
+      <button class="back" autofocus>← &nbsp; 返回影集</button>
+      <span id="viewer-count" class="micro"></span>
+      <button class="close" aria-label="关闭照片">×</button>
+    </div>
+    <div class="spread">
+      <aside>
+        <div class="roll-info">
+          <p id="stamp" class="micro"></p>
+          <h2 id="place" lang="en"></h2>
+          <p id="local-name"></p>
+        </div>
+        <div id="numbers" aria-label="照片序号"></div>
+        <div class="neighbors">
+          <button id="prev-roll"></button>
+          <button id="next-roll"></button>
+        </div>
+      </aside>
+      <div class="stage">
+        <img id="frame" alt="">
+        <button class="turn previous" aria-label="上一张"></button>
+        <button class="turn next" aria-label="下一张"></button>
+        <div class="frame-caption" aria-live="polite" aria-atomic="true"></div>
+        <div id="progress"></div>
+      </div>
+    </div>
+  </dialog>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="camera" viewBox="0 0 24 24">
+      <path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M21 16v-3l-7-5V4c0-4-4-4-4 0v4l-7 5v3l7-3v5l-2 2v2l4-1 4 1v-2l-2-2v-5Z"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <div id="before" class="guide-page" data-title="出发前">
+    <header class="masthead">
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <nav aria-label="旅行路线">
+        <a href="#before" aria-current="page"><span>出发前</span></a>
+        <a href="#kk"><span>亚庇</span></a>
+        <a href="#semporna"><span>仙本那</span></a>
+        <a href="#kuala-lumpur"><span>吉隆坡</span></a>
+      </nav>
+      <a class="home" href="#cover"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回首页</a>
+    </header>
+    <main>
+      <div class="hero">
+        <img loading="lazy" src="assets/klia.webp" width="2560" height="1707" alt="从空中俯瞰吉隆坡国际机场的航站楼、停机坪和跑道">
+        <div class="hero-title">
+          <p lang="en">Before you go</p>
+          <h1>出发前</h1>
+        </div>
+        <a class="credit" href="#credits" aria-label="机场航拍摄影 Yu Chu Chin，查看照片来源">
+          <svg aria-hidden="true"><use href="#camera"/></svg>Yu Chu Chin
+        </a>
+      </div>
+      <div class="lead">
+        <p>从厦门飞亚庇，在吉隆坡办入境，到了沙巴还要盖章。</p>
+        <a class="external" href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener noreferrer">填写马来西亚电子入境卡 <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+
+      <nav class="contents" aria-label="出发前目录">
+        <div class="topic">
+          <div class="picture">
+            <img loading="lazy" src="assets/klia-tower.webp" width="840" height="560" alt="吉隆坡国际机场塔台">
+            <a class="credit" href="#credits" aria-label="机场塔台摄影 Yu Chu Chin，查看照片来源" title="摄影 Yu Chu Chin · Wikimedia Commons"><svg aria-hidden="true"><use href="#camera"/></svg></a>
+          </div>
+          <a href="#essentials">
+            <span class="kicker">证件与通信</span>
+            <h2>随身物品清单</h2>
+            <p>护照和行程单装进随身包。电子入境卡哪天能填？拿我这趟航班算一算。</p>
+          </a>
+        </div>
+        <div class="topic">
+          <div class="picture"><img loading="lazy" src="assets/thumbs/1-8.webp" alt="环滩岛海边的粉色桨板"></div>
+          <a href="#packing">
+            <span class="kicker">防晒与潜水</span>
+            <h2>海岛行李清单</h2>
+            <p>连续三天出海，除了泳衣和防晒霜，我还带了防水袋、速干浴巾和胶卷。</p>
+          </a>
+        </div>
+        <div class="topic">
+          <div class="picture">
+            <img loading="lazy" src="assets/klia-hall.webp" width="1740" height="571" alt="吉隆坡国际机场航站楼内的指示牌与通道">
+            <a class="credit" href="#credits" aria-label="航站楼摄影 Antoine Fleury-Gobert，查看照片来源" title="摄影 Antoine FLEURY-GOBERT · Wikimedia Commons"><svg aria-hidden="true"><use href="#camera"/></svg></a>
+          </div>
+          <a href="#kul">
+            <span class="kicker">第一站 · KUL</span>
+            <h2>吉隆坡入境与转机</h2>
+            <p>两趟航班之间只有两小时。先过边检，再确认行李去向和飞往亚庇的登机口。</p>
+          </a>
+        </div>
+        <div class="topic">
+          <div class="picture"><img loading="lazy" src="assets/thumbs/2-2.webp" alt="亚庇海边暮色中的椰树"></div>
+          <a href="#bki">
+            <span class="kicker">第二站 · BKI</span>
+            <h2>亚庇入境与打车</h2>
+            <p>在亚庇机场，我记下了两个路标。到 A3 口左转办入境，从 5 号门出去打车。</p>
+          </a>
+        </div>
+      </nav>
+
+      <div class="notes">
+        <section class="note" id="essentials">
+          <div class="heading">
+            <p class="kicker">01 &nbsp; / &nbsp; 出门前</p>
+            <h2>随身物品清单</h2>
+            <p>准备好一件，就勾掉一件。</p>
+          </div>
+          <div class="body-copy">
+            <h3>先填电子入境卡（MDAC）</h3>
+            <p>抵达马来西亚前 3 天内填写，提交当天也算一天。我这趟 <strong>5 月 3 日</strong>抵达吉隆坡，最早 <strong>5 月 1 日</strong>就可以填。填表前准备好护照、航班号和在马来西亚的住宿地址。</p>
+            <div class="references">
+              <a class="external" href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener noreferrer">MDAC 官方入口 <svg aria-hidden="true"><use href="#out"/></svg></a>
+              <a class="external" href="https://my.china-embassy.gov.cn/fwzc/lsyw/lsbh/lstx/202609/t20260923_12029431.htm" target="_blank" rel="noopener noreferrer">查看中国驻马使馆公布的填卡网址 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <fieldset>
+              <legend>证件和行程单</legend>
+              <label><input type="checkbox">身份证</label>
+              <label><input type="checkbox">护照</label>
+              <label><input type="checkbox">电子入境卡确认信息</label>
+              <label><input type="checkbox">酒店预订单和机票行程单打印件</label>
+            </fieldset>
+            <fieldset>
+              <legend>用电、通信和支付</legend>
+              <label><input type="checkbox">英制转换插头</label>
+              <label><input type="checkbox">带 3C 标识的充电宝</label>
+              <label><input type="checkbox">电话卡或境外流量包</label>
+              <label><input type="checkbox">现金</label>
+            </fieldset>
+            <fieldset>
+              <legend>手机里先装好</legend>
+              <label><input type="checkbox">Google Maps 查路线</label>
+              <label><input type="checkbox">Grab 叫车</label>
+              <label><input type="checkbox">翻译软件</label>
+            </fieldset>
+          </div>
+        </section>
+        <section class="note" id="packing">
+          <div class="heading">
+            <p class="kicker">02 &nbsp; / &nbsp; 亚庇与仙本那</p>
+            <h2>海岛行李清单</h2>
+            <p>5 月 4 日去环滩岛，接下来两天从仙本那出海，分别走马达京和马步岛两条线。</p>
+          </div>
+          <div class="body-copy">
+            <fieldset>
+              <legend>衣物和日用品</legend>
+              <label><input type="checkbox">短袖、短裤</label>
+              <label><input type="checkbox">外套</label>
+              <label><input type="checkbox">拖鞋</label>
+              <label><input type="checkbox">驱蚊液</label>
+              <label><input type="checkbox">常用药品</label>
+              <label><input type="checkbox">卫生纸、湿纸巾</label>
+              <label><input type="checkbox">毛巾和洗漱用品</label>
+            </fieldset>
+            <fieldset>
+              <legend>防晒和晒后护理</legend>
+              <label><input type="checkbox">防晒霜</label>
+              <label><input type="checkbox">防晒衣</label>
+              <label><input type="checkbox">太阳伞</label>
+              <label><input type="checkbox">帽子</label>
+              <label><input type="checkbox">卸妆膏</label>
+              <label><input type="checkbox">晒后修复用品</label>
+            </fieldset>
+            <fieldset>
+              <legend>出海和潜水</legend>
+              <label><input type="checkbox">潜水咬嘴</label>
+              <label><input type="checkbox">防水袋</label>
+              <label><input type="checkbox">速干浴巾</label>
+              <label><input type="checkbox">水母衣或长款泳衣裤</label>
+              <label><input type="checkbox">潜水袜</label>
+              <label><input type="checkbox">潜水手套</label>
+            </fieldset>
+            <fieldset>
+              <legend>拍照</legend>
+              <label><input type="checkbox">相机</label>
+              <label><input type="checkbox">胶卷</label>
+              <label><input type="checkbox">沙滩装（可选）</label>
+              <label><input type="checkbox">草帽（可选）</label>
+            </fieldset>
+          </div>
+        </section>
+        <section class="note" id="kul">
+          <div class="heading">
+            <p class="kicker">03 &nbsp; / &nbsp; 吉隆坡国际机场 T1</p>
+            <h2>吉隆坡入境与转机</h2>
+            <p>5 月 3 日，13:40 抵达吉隆坡，15:40 转飞亚庇。</p>
+          </div>
+          <div class="body-copy">
+            <ol class="steps">
+              <li><h3>从 T1 前往入境大厅</h3><p>我记下的路线是坐摆渡车到入境大厅。如果从卫星楼的 C 区抵达，也可按指示搭乘机场列车（Aerotrain）去主楼。落地后跟着 Arrivals 标识走，以现场接驳安排为准。</p></li>
+              <li><h3>过边检，确认行李去向</h3><p>我走的是自助通关通道。如果不符合自助通关条件，就按指引走人工柜台。行李是否直挂亚庇要和航司确认。需要提取时，先到转盘取行李，再过海关。</p></li>
+              <li><h3>买电话卡、取现金</h3><p>我的路线是走出到达口，向左找电话卡柜台，向右找带银联标识的 ATM。转机时间紧的话，先确认登机口再决定要不要停留。</p></li>
+              <li><h3>转乘飞往亚庇的航班</h3><p>看航班屏幕确认登机口。如果行李没有直挂，先去航司柜台重新托运，再前往国内出发区。</p></li>
+            </ol>
+            <a class="external" href="https://www.malaysiaairlines.com/my/en/travel-info/klia-terminal-1-passenger-journey.html" target="_blank" rel="noopener noreferrer">马来西亚航空 · 吉隆坡 T1 到达与出发地图 <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </section>
+        <section class="note" id="bki">
+          <div class="heading">
+            <p class="kicker">04 &nbsp; / &nbsp; 哥打京那巴鲁国际机场 T1</p>
+            <h2>亚庇入境与打车</h2>
+            <p>5 月 3 日，18:20 抵达亚庇。</p>
+          </div>
+          <div class="body-copy">
+            <ol class="steps">
+              <li><h3>到 A3 口左转，办理东马入境手续</h3><p>虽然在吉隆坡已经过了边检，到了沙巴还要办理入境手续。我记的路线是走到 <strong>A3 口左转</strong>，出示护照，离开柜台前确认盖好了入境章。</p></li>
+              <li><h3>下到负一层取行李</h3><p>按行李提取标识找到对应航班的转盘，拿好行李再去到达大厅。</p></li>
+              <li><h3>从 5 号门打车去酒店</h3><p>我记的上车点在到达大厅左转的 <strong>5 号门</strong>。用 Grab 叫车时，再核对一下应用里标出的上车点和现场门牌。</p></li>
+            </ol>
+            <a class="external" href="https://my.china-embassy.gov.cn/fwzc/lsyw/lsbh/lstx/202609/t20260923_12029431.htm" target="_blank" rel="noopener noreferrer">中国驻马来西亚大使馆 · 入境提醒 <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </section>
+      </div>
+      <section id="credits" class="note">
+        <div class="heading">
+          <p class="kicker">摄影</p>
+          <h2>照片来源</h2>
+        </div>
+        <div class="body-copy">
+          <p>环滩岛的桨板和亚庇的黄昏是我拍的。三张机场照片来自 Wikimedia Commons，已缩放、转换为 WebP，并按版面裁切展示。各图沿用原作许可。</p>
+          <ul>
+            <li>机场横幅 · <a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Malaysia_on_15_January_2026_-_02.jpg" target="_blank" rel="noopener noreferrer">© Yu Chu Chin · 机场航拍原图</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+            <li>随身物品 · <a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Malaysia_on_15_January_2026_-_04.jpg" target="_blank" rel="noopener noreferrer">© Yu Chu Chin · 机场塔台原图</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+            <li>吉隆坡转机 · <a href="https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Airport_inside_terminal_2011.jpg" target="_blank" rel="noopener noreferrer">© Antoine FLEURY-GOBERT · 航站楼原图</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <a class="top-link" href="#before">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a>
+    </footer>
+  </div>
+  <div id="kk" class="guide-page city-guide" data-title="亚庇">
+    <header class="masthead">
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <nav aria-label="旅行路线">
+        <a href="#before"><span>出发前</span></a>
+        <a href="#kk" aria-current="page"><span>亚庇</span></a>
+        <a href="#semporna"><span>仙本那</span></a>
+        <a href="#kuala-lumpur"><span>吉隆坡</span></a>
+      </nav>
+      <a class="home" href="#cover"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回首页</a>
+    </header>
+    <main>
+      <div class="hero">
+        <img loading="lazy" src="assets/rolls/2-6.webp" width="1749" height="1165" alt="丹绒亚路的晚霞下，一艘帆船停在粉紫色的海面上">
+        <div class="hero-title">
+          <p lang="en">Kota Kinabalu</p>
+          <h1>亚庇</h1>
+        </div>
+        <button class="credit" data-photo="2-6" aria-label="放大丹绒亚路的帆船照片"><svg aria-hidden="true"><use href="#camera"/></svg>丹绒亚路 · 18:58</button>
+      </div>
+      <div class="lead">
+        <p>在亚庇的两个傍晚，暴雨都比日落先到。第二天雨停时，丹绒亚路的海上还留着一抹粉紫色的晚霞。</p>
+        <div class="quick-links">
+          <a href="#kota"><svg aria-hidden="true"><use href="#camera"/></svg>亚庇影集</a>
+          <a href="#bki"><svg aria-hidden="true"><use href="#plane"/></svg>入境与打车</a>
+        </div>
+      </div>
+      <nav class="day-links" aria-label="按日期查看亚庇行程">
+        <a href="#kk-arrival"><time datetime="2026-05-03">05.03</time>抵达亚庇</a>
+        <a href="#kk-island"><time datetime="2026-05-04">05.04</time>环滩岛与日落</a>
+        <a href="#kk-flight"><time datetime="2026-05-05">05.05</time>飞往斗湖</a>
+      </nav>
+
+      <div class="city-overview">
+        <section class="postcards" aria-label="亚庇手记">
+          <div class="city-bar">
+            <h2>手记选读</h2>
+            <div class="page-turn">
+              <button aria-label="上一篇手记"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button aria-label="下一篇手记"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <article id="post-island">
+              <button class="photo" data-photo="1-10"><img loading="lazy" src="assets/rolls/1-10.webp" alt="环滩岛白沙滩上的彩旗、桨板和手写木牌"></button>
+              <p class="kicker">环滩岛 · 13:26</p>
+              <h3>海边的手写路牌</h3>
+              <p>木牌上写着「SEA'S THE DAY」。顺着箭头往左看，两块桨板正好立在海边。</p>
+            </article>
+            <article id="post-durian" hidden>
+              <div class="photo-pair durian-pair">
+                <a class="photo" href="assets/kk-durian-paradise.jpg" target="_blank" rel="noopener" aria-label="在新窗口查看刺天堂街景大图"><img loading="lazy" src="assets/kk-durian-paradise.jpg" alt="刺天堂的临街店面，圆形招牌下是红色雨棚和榴莲壁画"></a>
+                <button class="photo" data-photo="2-1"><img loading="lazy" src="assets/rolls/2-1.webp" alt="刺天堂榴莲刨冰，碗里有榴莲果肉、红豆和绿色煎蕊"></button>
+              </div>
+              <p class="kicker">刺天堂 · 05.04 &nbsp; 17:51</p>
+              <h3>刺天堂的榴莲刨冰</h3>
+              <p>从哲斯顿码头出来，找门口画着榴莲、挂着 KK Durian Paradise 圆招牌的那家店。我们吃完这碗冰就去丹绒亚路了。</p>
+              <a class="shop-credit" href="https://durianpenang.com/places/1128/kk-durian-paradise-" target="_blank" rel="noopener noreferrer">街景照片来自 DurianPenang.com</a>
+            </article>
+            <article id="post-sunset" hidden>
+              <button class="photo" data-photo="2-2"><img loading="lazy" src="assets/rolls/2-2.webp" alt="缠着灯带的椰树和远处的晚霞"></button>
+              <p class="kicker">丹绒亚路 · 18:50</p>
+              <h3>差点没拍到的日落</h3>
+              <p>雨停的时候，椰树上的灯都亮了。我隔着椰树拍了第一张，18:50。再看最后那张帆船，18:58。原来前后就拍了八分钟。</p>
+            </article>
+            <article id="post-seafood" hidden>
+              <button class="photo" data-photo="2-8"><img loading="lazy" src="assets/rolls/2-8.webp" alt="天下客海鲜楼的螃蟹"></button>
+              <p class="kicker">天下客海鲜楼 · 05.04 &nbsp; 19:54</p>
+              <h3>日落后的海鲜晚餐</h3>
+              <p>从丹绒亚路回到市区，我们在亚洲城一楼 G1 的天下客吃了晚饭。</p>
+              <a class="external" href="https://www.google.com/maps/search/?api=1&amp;query=Jumbo+Palace+Seafood+Restaurant&amp;query_place_id=ChIJYRAvVMxpOzIRJefNh08no9o" target="_blank" rel="noopener noreferrer">在地图上查看天下客 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </article>
+            <article id="post-gaya" hidden>
+              <button class="photo" data-photo="2-7"><img loading="lazy" src="assets/rolls/2-7.webp" alt="5 月 4 日在亚洲城天下客海鲜楼吃的晚餐"></button>
+              <p class="kicker">加雅街 · 晚餐计划</p>
+              <h3>海鲜和榴莲</h3>
+              <p>第一晚本来想去加雅街吃海鲜、买榴莲。照片里这桌海鲜是第二晚在亚洲城的天下客吃的。</p>
+            </article>
+            <article id="post-pier" hidden>
+              <button class="photo" data-photo="1-3"><img loading="lazy" src="assets/rolls/1-3.webp" alt="码头上等船的三个人和背后的白色游艇"></button>
+              <p class="kicker">出海码头 · 07:58</p>
+              <h3>等船的时候</h3>
+              <p>早上 7:47，我在码头拍了第一张照片。后来翻了翻，发现接下来二十分钟，我拍的几乎都是跟我们一样在等船的人。</p>
+            </article>
+          </div>
+        </section>
+        <section class="city-map" aria-label="亚庇地点地图">
+          <div class="city-bar">
+            <h2>地点方位</h2>
+            <span>点地名，翻看手记</span>
+          </div>
+          <div class="chart" role="group" aria-label="选择地点">
+            <div class="region-map">
+              <img loading="lazy" src="assets/kk-region.png" width="524" height="320" alt="环滩岛位于亚庇市区西北方向的海上">
+              <button class="island" aria-controls="post-island" aria-pressed="true"><span>环滩岛</span></button>
+              <span class="city-ref" aria-hidden="true"><span>亚庇</span></span>
+            </div>
+            <div class="map-sheet">
+              <img loading="lazy" src="assets/kk-city.png" alt="亚庇市区与机场的 OpenStreetMap 地图截图">
+              <button class="durian" aria-controls="post-durian" aria-pressed="false"><span>刺天堂</span></button>
+              <button class="beach" aria-controls="post-sunset" aria-pressed="false"><span>丹绒亚路海滩</span></button>
+              <button class="seafood" aria-controls="post-seafood" aria-pressed="false"><span>天下客海鲜楼</span></button>
+              <button class="street" aria-controls="post-gaya" aria-pressed="false"><span>加雅街</span></button>
+              <button class="pier" aria-controls="post-pier" aria-pressed="false"><span>哲斯顿码头</span></button>
+              <span class="airport"><span><svg aria-hidden="true"><use href="#plane"/></svg>亚庇机场</span></span>
+            </div>
+          </div>
+          <p class="map-source">
+            <span>集合点以船家通知为准。</span>
+            <span><a href="https://www.openstreetmap.org/#map=13/5.957/116.050" target="_blank" rel="noopener noreferrer">市区原图</a> · <a href="https://www.openstreetmap.org/#map=10/6.0791/115.8385" target="_blank" rel="noopener noreferrer">海岛原图</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 贡献者</a></span>
+          </p>
+        </section>
+      </div>
+
+      <section class="note" id="kk-arrival">
+        <div class="heading">
+          <p class="kicker">05.03 &nbsp; / &nbsp; 厦门 → 吉隆坡 → 亚庇</p>
+          <h2>傍晚抵达亚庇</h2>
+          <p>丹绒亚路海滩离机场近。我们住在北边的市区，离加雅街不远。</p>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li>
+              <time>15:40</time>
+              <h3>吉隆坡飞亚庇</h3>
+              <p>早上从厦门出发，13:40 到吉隆坡。两趟航班之间留了两个小时，在 T1 办理入境，再转机去亚庇。</p>
+              <a class="external" href="#kul">吉隆坡转机流程 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+            <li>
+              <time>18:20</time>
+              <h3>亚庇机场 T1，盖章后去酒店</h3>
+              <p>到 A3 口左转，办好东马入境手续后下楼取行李。我记的打车点在到达大厅左边的 5 号门。</p>
+              <a class="external" href="#bki">亚庇入境与打车 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+            <li>
+              <span>晚上</span>
+              <h3>第一晚就遇上了暴雨</h3>
+              <p>原本想放下行李就去丹绒亚路看日落，再去加雅街吃饭。我们这班飞机 18:20 才落地，傍晚又下起了暴雨。好在第二天还留了时间去海边。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="note" id="kk-island">
+        <div class="heading">
+          <p class="kicker">05.04 &nbsp; / &nbsp; 亚庇出海</p>
+          <h2>环滩岛与丹绒亚路</h2>
+          <p>上午去环滩岛，下午回市区吃榴莲刨冰。我在丹绒亚路那栏还写了两样想玩的，落日桨板和拖曳伞。</p>
+          <a href="#packing" class="external">海岛行李清单 <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li>
+              <time>07:30</time>
+              <h3>从酒店出发，去码头集合</h3>
+              <p>我们住在加雅街和哲斯顿码头附近。原计划 7:30 前出门，8:30 前到码头，结果还没到八点就已经在等船了。</p>
+              <figure>
+                <div class="photo-pair">
+                  <button class="photo" data-photo="1-1"><img loading="lazy" src="assets/rolls/1-1.webp" alt="清晨码头边的自行车、路标和游艇"></button>
+                  <button class="photo" data-photo="1-5"><img loading="lazy" src="assets/rolls/1-5.webp" alt="在黄色小屋外等船的人"></button>
+                </div>
+                <figcaption>07:47 — 08:07 &nbsp; 码头的早晨</figcaption>
+              </figure>
+            </li>
+            <li>
+              <span>白天</span>
+              <h3>环滩岛一日游</h3>
+              <p>9:54 拍的第一张海岛照，左边还挡着半顶草帽。中午那块粉色桨板特别显眼，拍路牌的时候也把它拍进去了。</p>
+              <figure>
+                <div class="photo-pair with-film">
+                  <button class="photo" data-photo="1-8"><img loading="lazy" src="assets/rolls/1-8.webp" alt="环滩岛海边竖着的粉色桨板"></button>
+                  <button class="photo" data-photo="film-08"><img loading="lazy" src="assets/rolls/film-08.webp" alt="胶片里的木制瞭望台和白沙滩"></button>
+                </div>
+                <figcaption>环滩岛 &nbsp; / &nbsp; 数码与胶片</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>16:00</time>
+              <h3>回酒店冲洗、换衣服</h3>
+              <p>下午四点回酒店，留了一个小时冲澡、换衣服。晾好湿衣服，带上相机又出门了。</p>
+            </li>
+            <li>
+              <time>17:51</time>
+              <h3>去刺天堂吃榴莲刨冰</h3>
+              <p>店门口画着剥开的榴莲。我们点的这碗刨冰，榴莲肉铺了小半碗，旁边堆着红豆和绿色的煎蕊。</p>
+              <figure>
+                <div class="photo-pair durian-pair">
+                  <a class="photo" href="assets/kk-durian-paradise.jpg" target="_blank" rel="noopener" aria-label="在新窗口查看刺天堂街景大图"><img loading="lazy" src="assets/kk-durian-paradise.jpg" alt="刺天堂街角店面，门口的圆招牌上写着 KK Durian Paradise"></a>
+                  <button class="photo" data-photo="2-1"><img loading="lazy" src="assets/rolls/2-1.webp" alt="5 月 4 日在刺天堂拍的榴莲刨冰"></button>
+                </div>
+                <figcaption>左图街景来自 <a class="shop-credit" href="https://durianpenang.com/places/1128/kk-durian-paradise-" target="_blank" rel="noopener noreferrer">DurianPenang.com</a>，右图是我拍的榴莲刨冰。</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>18:50</time>
+              <h3>在丹绒亚路赶上了日落</h3>
+              <p>吃完刨冰，我们去了丹绒亚路。连着两天，一到傍晚就下暴雨，我还以为这趟看不到日落了。结果第二天日落都快结束了，天突然就晴了，我赶紧拍了这几张。后来洗出胶卷才发现，数码相机里粉紫色的海，拍在胶片上居然这么红。</p>
+              <figure>
+                <div class="photo-pair with-film">
+                  <button class="photo" data-photo="2-3"><img loading="lazy" src="assets/rolls/2-3.webp" alt="日落时站在海边的人和远处的帆船"></button>
+                  <button class="photo" data-photo="film-16"><img loading="lazy" src="assets/rolls/film-16.webp" alt="胶片记录下的橙红色晚霞和海滩上的人群"></button>
+                </div>
+                <figcaption>丹绒亚路 &nbsp; / &nbsp; 数码与胶片</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>19:54</time>
+              <h3>看完日落，去天下客吃海鲜</h3>
+              <p>我先拍了一桌子菜，隔了三秒，又单独给螃蟹拍了一张。吃完回酒店，第二天早上四点就得起来赶飞机。</p>
+              <figure>
+                <div class="photo-pair">
+                  <button class="photo" data-photo="2-7"><img loading="lazy" src="assets/rolls/2-7.webp" alt="亚庇晚餐的一桌海鲜"></button>
+                  <button class="photo" data-photo="2-8"><img loading="lazy" src="assets/rolls/2-8.webp" alt="晚餐的螃蟹特写"></button>
+                </div>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="note" id="kk-flight">
+        <div class="heading">
+          <p class="kicker">05.05 &nbsp; / &nbsp; 亚庇 → 斗湖 → 仙本那</p>
+          <h2>搭早班机去斗湖</h2>
+          <p>离开亚庇，从斗湖机场转车去仙本那码头，接上马达京跳岛一日游。</p>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li><time>04:00</time><h3>起床洗漱，退房去机场</h3></li>
+            <li><time>06:30</time><h3>从亚庇机场 T1 起飞</h3></li>
+            <li><time>07:20</time><h3>抵达斗湖机场，换车去仙本那</h3></li>
+            <li><time>09:00</time><h3>到仙本那码头，准备出海</h3>
+              <a class="external" href="#semporna">下一站 · 仙本那行程 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <a class="top-link" href="#kk">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a>
+    </footer>
+  </div>
+  <div id="semporna" class="guide-page city-guide" data-title="仙本那">
+    <header class="masthead">
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <nav aria-label="旅行路线">
+        <a href="#before"><span>出发前</span></a>
+        <a href="#kk"><span>亚庇</span></a>
+        <a href="#semporna" aria-current="page"><span>仙本那</span></a>
+        <a href="#kuala-lumpur"><span>吉隆坡</span></a>
+      </nav>
+      <a class="home" href="#cover"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回首页</a>
+    </header>
+    <main>
+      <div class="hero">
+        <img loading="lazy" src="assets/rolls/4-5.webp" width="2048" height="1366" alt="仙本那水屋前，一条小木船穿过花影间的碧绿海水">
+        <div class="hero-title">
+          <p lang="en">Semporna</p>
+          <h1>仙本那</h1>
+        </div>
+        <button class="credit" data-photo="4-5" aria-label="放大花影间的木船照片"><svg aria-hidden="true"><use href="#camera"/></svg>马步岛线 · 10:22</button>
+      </div>
+      <div class="lead">
+        <p>从仙本那出海两天，先去马达京潜水，再沿着马步岛的水屋慢慢走。</p>
+        <div class="quick-links">
+          <a href="#mataking"><svg aria-hidden="true"><use href="#camera"/></svg>仙本那影集</a>
+          <a href="#packing"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6V3h6v3M8 6v14m8-14v14M7 20v1m10-1v1"/><rect x="3" y="6" width="18" height="14" rx="3"/></svg>海岛行李清单</a>
+        </div>
+      </div>
+      <nav class="day-links" aria-label="按日期查看仙本那行程">
+        <a href="#sp-mataking"><time datetime="2026-05-05">05.05</time>马达京线</a>
+        <a href="#sp-mabul"><time datetime="2026-05-06">05.06</time>马步岛线</a>
+        <a href="#sp-flight"><time datetime="2026-05-07">05.07</time>飞往吉隆坡</a>
+      </nav>
+
+      <div class="city-overview">
+        <section class="postcards" aria-label="仙本那手记">
+          <div class="city-bar">
+            <h2>手记选读</h2>
+            <div class="page-turn">
+              <button aria-label="上一篇手记"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button aria-label="下一篇手记"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <article id="post-mataking">
+              <button class="photo" data-photo="3-1"><img loading="lazy" src="assets/rolls/3-1.webp" alt="沙洲尽头的小屋和一棵树"></button>
+              <p class="kicker">马达京线 · 10:29</p>
+              <h3>沙洲尽头的小屋</h3>
+              <p>去马达京的路上，我拍到了这片沙洲。云占了大半个画面，沙洲上只有一间小屋，旁边长着一棵树。</p>
+            </article>
+            <article id="post-pompom" hidden>
+              <button class="photo" data-photo="3-8"><img loading="lazy" src="assets/rolls/3-8.webp" alt="两棵树之间面朝海面的白色秋千"></button>
+              <p class="kicker">马达京线 · 13:09</p>
+              <h3>树荫里看秋千</h3>
+              <p>邦邦岛也在这一天的计划里。中午的沙滩亮得晃眼，我站在树荫里，用数码和胶片各拍了一遍秋千。</p>
+            </article>
+            <article id="post-timba" hidden>
+              <button class="photo" data-photo="reef"><img loading="lazy" src="assets/rolls/reef.webp" alt="蓝色海葵里探出头的小丑鱼"></button>
+              <p class="kicker">马达京线 · 水下</p>
+              <h3>海葵里藏着小丑鱼</h3>
+              <p>汀巴汀巴岛在另外两座岛的南边。这天下午的水下照片里，橘色的小丑鱼躲在一团蓝色的海葵里。</p>
+            </article>
+            <article id="post-mabul" hidden>
+              <button class="photo" data-photo="4-2"><img loading="lazy" src="assets/rolls/4-2.webp" alt="三角梅掩映下的水屋和小木船"></button>
+              <p class="kicker">马步岛线 · 10:15</p>
+              <h3>水屋之间的木船</h3>
+              <p>沿着栈桥往水屋里看，三角梅从两边垂下来。七分钟后，我又拍了一张木船，选来做了这页的封面。</p>
+            </article>
+            <article id="post-kapalai" hidden>
+              <button class="photo" data-photo="4-10"><img loading="lazy" src="assets/rolls/4-10.webp" alt="青蓝色海浪拍上浅褐色礁石"></button>
+              <p class="kicker">马步岛线 · 13:28</p>
+              <h3>等一朵浪花</h3>
+              <p>我把卡帕莱岛和马步岛排在同一天。上午拍了一路的花和水屋，午后相机里只剩下礁石、浪花和海。</p>
+            </article>
+            <article id="post-jetty" hidden>
+              <button class="photo" data-photo="road"><img loading="lazy" src="assets/rolls/road.webp" alt="透过前挡风玻璃看斗湖通往仙本那的公路"></button>
+              <p class="kicker">斗湖 → 仙本那 · 05.05</p>
+              <h3>下飞机，接着赶船</h3>
+              <p>早上 7:20 到斗湖，9:00 要到仙本那码头。第一张仙本那的照片拍在车里，前面是公路和一整片绿。</p>
+            </article>
+          </div>
+        </section>
+        <section class="city-map" aria-label="仙本那跳岛路线示意图">
+          <div class="city-bar">
+            <h2>跳岛路线</h2>
+            <span>点地名，翻看手记</span>
+          </div>
+          <div class="chart" role="group" aria-label="选择地点">
+            <div class="map-sheet">
+              <img loading="lazy" src="assets/semporna-islands.png" alt="仙本那及周边岛屿的 OpenStreetMap 地图截图">
+              <button class="mataking" aria-controls="post-mataking" aria-pressed="true"><span>马达京岛</span></button>
+              <button class="pompom" aria-controls="post-pompom" aria-pressed="false"><span>邦邦岛</span></button>
+              <button class="timba" aria-controls="post-timba" aria-pressed="false"><span>汀巴汀巴岛</span></button>
+              <button class="mabul" aria-controls="post-mabul" aria-pressed="false"><span>马步岛</span></button>
+              <button class="kapalai" aria-controls="post-kapalai" aria-pressed="false"><span>卡帕莱岛</span></button>
+              <button class="jetty" aria-controls="post-jetty" aria-pressed="false"><span>仙本那码头</span></button>
+            </div>
+          </div>
+          <p class="map-source">
+            <span>码头东北是马达京线，南边是马步岛线。</span>
+            <span><a href="https://www.openstreetmap.org/#map=11/4.405/118.770" target="_blank" rel="noopener noreferrer">查看原图</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 贡献者</a></span>
+          </p>
+        </section>
+      </div>
+
+      <section class="note" id="sp-mataking">
+        <div class="heading">
+          <p class="kicker">05.05 &nbsp; / &nbsp; 斗湖 → 仙本那</p>
+          <h2>马达京跳岛一日游</h2>
+          <p>这天在地图上圈了三座岛。马达京岛在最东边，往西是邦邦岛，往南一点是汀巴汀巴岛。</p>
+          <a class="external" href="#mataking">翻看马达京线影集 <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li>
+              <time>07:20</time>
+              <h3>斗湖机场下飞机，换车去码头</h3>
+              <p>从亚庇搭 6:30 的早班机，落地斗湖后直接去仙本那码头。从飞机落地到码头集合，我给取行李和坐车一共留了 1 小时 40 分钟。</p>
+              <a class="external" href="#kk-flight">从亚庇出发的早班机 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+            <li>
+              <time>09:00</time>
+              <h3>仙本那码头集合，坐快艇出海</h3>
+              <p>10:29 拍到沙洲上的小屋。三分钟后回头看，船尾拖出了一条长长的白浪。</p>
+              <figure>
+                <div class="photo-pair with-film">
+                  <button class="photo" data-photo="3-1"><img loading="lazy" src="assets/rolls/3-1.webp" alt="蓝天白云下，白色沙洲上的小屋和树"></button>
+                  <button class="photo" data-photo="film-21"><img loading="lazy" src="assets/rolls/film-21.webp" alt="胶片里快艇驶过后留下的白色浪花"></button>
+                </div>
+                <figcaption>去马达京的路上 &nbsp; / &nbsp; 数码与胶片</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>13:09</time>
+              <h3>在树荫下拍海边的秋千</h3>
+              <p>白色的秋千架正对着海。两张照片里，树影都把沙滩围成了一个画框。换成胶片，树荫更深，海天之间那条线也更清楚了。</p>
+              <figure>
+                <div class="photo-pair with-film">
+                  <button class="photo" data-photo="3-8"><img loading="lazy" src="assets/rolls/3-8.webp" alt="从树荫下望向白沙滩上的秋千"></button>
+                  <button class="photo" data-photo="film-28"><img loading="lazy" src="assets/rolls/film-28.webp" alt="胶片里同一架秋千与两侧的树影"></button>
+                </div>
+                <figcaption>同一架秋千 &nbsp; / &nbsp; 数码与胶片</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>14:26</time>
+              <h3>潜到水下看小丑鱼</h3>
+              <p>从水下往上看，还能看到水面透进来的光。再把镜头凑近海葵，才看清里面的小丑鱼。</p>
+              <figure>
+                <div class="photo-pair underwater">
+                  <button class="photo" data-photo="3-11"><img loading="lazy" src="assets/rolls/3-11.webp" alt="潜水员身后是从水面透下来的光"></button>
+                  <button class="photo" data-photo="reef"><img loading="lazy" src="assets/rolls/reef.webp" alt="蓝色海葵中的小丑鱼"></button>
+                </div>
+                <figcaption>马达京线 &nbsp; / &nbsp; 水下</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>17:00</time>
+              <h3>回仙本那，入住酒店</h3>
+              <p>当天最后一张海面照拍在 16:11。回到镇上，住在离码头不远的酒店，第二天早上再来坐船。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="note" id="sp-mabul">
+        <div class="heading">
+          <p class="kicker">05.06 &nbsp; / &nbsp; 仙本那出海</p>
+          <h2>马步岛跳岛一日游</h2>
+          <p>第二天换了个方向，从码头往南走。这条线在行前地图上只圈了两处，马步岛和卡帕莱岛。</p>
+          <a class="external" href="#mabul">翻看马步岛线影集 <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li>
+              <time>07:30</time>
+              <h3>在酒店收拾出海的东西</h3>
+              <p>今天不用赶飞机。把泳衣、防晒衣和速干浴巾装进防水袋，别忘了相机和胶卷。</p>
+              <a class="external" href="#packing">核对海岛行李清单 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+            <li>
+              <time>09:00</time>
+              <h3>码头集合，出发去马步岛</h3>
+              <p>十点多，镜头里到处是三角梅。低头能看到水里的花影，抬头又有一艘快艇从花丛的缝隙里经过。</p>
+              <figure>
+                <div class="photo-pair with-film">
+                  <button class="photo" data-photo="4-6"><img loading="lazy" src="assets/rolls/4-6.webp" alt="透过盛开的三角梅望向海上的快艇"></button>
+                  <button class="photo" data-photo="film-32"><img loading="lazy" src="assets/rolls/film-32.webp" alt="胶片里映着阳光的浅水和三角梅"></button>
+                </div>
+                <figcaption>花丛里的海 &nbsp; / &nbsp; 数码与胶片</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>11:19</time>
+              <h3>沿栈桥走进水屋</h3>
+              <p>木门框里，海面刚好分成深浅两层蓝。走出水屋，沿着长长的栈桥望过去，尽头还有一座小亭子。</p>
+              <figure>
+                <div class="photo-pair with-film">
+                  <button class="photo" data-photo="4-7"><img loading="lazy" src="assets/rolls/4-7.webp" alt="木门框里的海面和三角梅"></button>
+                  <button class="photo" data-photo="film-39"><img loading="lazy" src="assets/rolls/film-39.webp" alt="胶片里伸入海中的栈桥与亭子"></button>
+                </div>
+                <figcaption>马步岛线 &nbsp; / &nbsp; 数码与胶片</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>13:28</time>
+              <h3>从岸边的浪花拍到深蓝的海面</h3>
+              <p>午后拍的两张海，一张有浅色的礁石作参照，另一张拍得很近，画面里只剩下起伏的水纹。</p>
+              <figure>
+                <div class="photo-pair">
+                  <button class="photo" data-photo="4-10"><img loading="lazy" src="assets/rolls/4-10.webp" alt="浪花打在浅海的礁石上"></button>
+                  <button class="photo" data-photo="4-11"><img loading="lazy" src="assets/rolls/4-11.webp" alt="深蓝色海面上的波纹"></button>
+                </div>
+                <figcaption>13:28 — 14:55 &nbsp; 午后的海面</figcaption>
+              </figure>
+            </li>
+            <li>
+              <time>17:00</time>
+              <h3>回酒店，晚上在镇上吃饭</h3>
+              <p>连着两天出海，回到镇上，我们点了两碗叻沙和一盘炸鸡翅。</p>
+              <figure class="supper">
+                <button class="photo" data-photo="soup"><img loading="lazy" src="assets/rolls/soup.webp" alt="仙本那晚餐桌上的两碗叻沙和一盘炸鸡翅"></button>
+                <figcaption>18:42 &nbsp; 仙本那的晚餐 · 叻沙和炸鸡翅</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="note" id="sp-flight">
+        <div class="heading">
+          <p class="kicker">05.07 &nbsp; / &nbsp; 仙本那 → 斗湖 → 吉隆坡</p>
+          <h2>从斗湖飞吉隆坡</h2>
+          <p>回程还是走来时的公路。这次从酒店出发，坐车回斗湖机场。</p>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li><span>上午</span><h3>在酒店收拾行李，退房去机场</h3></li>
+            <li><time>12:15</time><h3>从斗湖机场起飞</h3></li>
+            <li><time>14:55</time><h3>抵达吉隆坡国际机场 T2</h3>
+              <a class="external" href="#kuala-lumpur">下一站 · 吉隆坡行程 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <a class="top-link" href="#semporna">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a>
+    </footer>
+  </div>
+  <div id="kuala-lumpur" class="guide-page city-guide" data-title="吉隆坡">
+    <header class="masthead">
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <nav aria-label="旅行路线">
+        <a href="#before"><span>出发前</span></a>
+        <a href="#kk"><span>亚庇</span></a>
+        <a href="#semporna"><span>仙本那</span></a>
+        <a href="#kuala-lumpur" aria-current="page"><span>吉隆坡</span></a>
+      </nav>
+      <a class="home" href="#cover"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回首页</a>
+    </header>
+    <main>
+      <div class="hero">
+        <img loading="lazy" src="assets/rolls/5-1.webp" width="1280" height="853" alt="吉隆坡入夜后，一列单轨列车从灯火通明的路口上方驶过">
+        <div class="hero-title">
+          <p lang="en">Kuala Lumpur</p>
+          <h1>吉隆坡</h1>
+        </div>
+        <button class="credit" data-photo="5-1" aria-label="放大武吉免登的夜景照片"><svg aria-hidden="true"><use href="#camera"/></svg>武吉免登 · 夜景</button>
+      </div>
+      <div class="lead">
+        <p>在吉隆坡住一晚。入夜看武吉免登的车流，隔天早上去公园看云里的双子塔。</p>
+        <div class="quick-links">
+          <a href="#kl"><svg aria-hidden="true"><use href="#camera"/></svg>吉隆坡影集</a>
+          <a href="#kl-flight"><svg aria-hidden="true"><use href="#plane"/></svg>返程航班</a>
+        </div>
+      </div>
+      <nav class="day-links" aria-label="按日期查看吉隆坡行程">
+        <a href="#kl-arrival"><time datetime="2026-05-07">05.07</time>布城与市区</a>
+        <a href="#kl-evening"><time datetime="2026-05-07">05.07</time>武吉免登</a>
+        <a href="#kl-morning"><time datetime="2026-05-08">05.08</time>市区散步</a>
+      </nav>
+
+      <div class="city-overview">
+        <section class="postcards" aria-label="吉隆坡手记">
+          <div class="city-bar">
+            <h2>手记选读</h2>
+            <div class="page-turn">
+              <button aria-label="上一篇手记"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button aria-label="下一篇手记"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <article id="post-bukit">
+              <button class="photo" data-photo="5-2"><img loading="lazy" src="assets/rolls/5-2.webp" alt="夜色中的十字路口，行人正在过马路"></button>
+              <p class="kicker">武吉免登 · 夜景</p>
+              <h3>站在路口等一盏绿灯</h3>
+              <p>从高处看，单轨列车从车流上方驶过。走到街面上，灯一变，四面八方的人就一起走进了路口。</p>
+            </article>
+            <article id="post-towers" hidden>
+              <button class="photo" data-photo="5-4"><img loading="lazy" src="assets/rolls/5-4.webp" alt="薄雾里双子塔的塔尖与空中连廊"></button>
+              <p class="kicker">KLCC · 双子塔</p>
+              <h3>塔尖藏进了云里</h3>
+              <p>站在公园的水池边，右边的塔尖已经看不清了。把相机竖过来，才能把两座塔和脚下的池水都装进画面。</p>
+            </article>
+            <article id="post-park" hidden>
+              <button class="photo" data-photo="5-5"><img loading="lazy" src="assets/rolls/5-5.webp" alt="绿树前的水池里，银色海豚跃出水面"></button>
+              <p class="kicker">城中城公园 · 水池边</p>
+              <h3>塔下的海豚</h3>
+              <p>拍完双子塔，把镜头放低。刚才还在画面左下角的海豚喷泉，这回占了整张照片的中心。</p>
+            </article>
+            <article id="post-durian-bros" hidden>
+              <button class="photo" data-photo="5-6"><img loading="lazy" src="assets/rolls/5-6.webp" alt="榴莲摊上标着猫山王、黑刺和红虾的果盘"></button>
+              <p class="kicker">武吉免登 · 阿罗街附近</p>
+              <h3>榴莲兄弟 Durian Bros</h3>
+              <p>那晚我们在榴莲兄弟吃了榴莲。找店的时候认准武吉免登路 5 号，从阿罗街走过来很近。</p>
+              <a class="external" href="https://www.google.com/maps/place/?q=place_id:ChIJT8N1sAM3zDERSpbD3k-6Cbk" target="_blank" rel="noopener noreferrer">5, Jalan Bukit Bintang <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </article>
+            <article id="post-luck-bros" hidden>
+              <button class="photo" data-photo="5-8"><img loading="lazy" src="assets/rolls/5-8.webp" alt="Luck Bros Kopi 的打抛饭和煎蛋"></button>
+              <p class="kicker">茨厂街 · 返程前的午饭</p>
+              <h3>Luck Bros Kopi 茨厂街店</h3>
+              <p>退了房，我们来茨厂街吃打抛饭。地图上标的是茨厂街北口，店在往南走的 Jalan Balai Polis 上。</p>
+              <a class="external" href="https://www.google.com/maps/search/?api=1&amp;query=Luck+Bros+Kopi+Petaling+Street+9+Jalan+Balai+Polis+Kuala+Lumpur" target="_blank" rel="noopener noreferrer">9, Jalan Balai Polis <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </article>
+            <article id="post-merdeka" hidden>
+              <ol class="old-town" aria-label="老城散步备选路线">
+                <li><a href="assets/kl-merdeka.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/kl-merdeka.jpg" alt=""><span>独立广场</span></a></li>
+                <li><a href="assets/kl-central-market.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/kl-central-market.jpg" alt=""><span>中央艺术坊</span></a></li>
+                <li><a href="assets/kl-petaling.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/kl-petaling.jpg" alt=""><span>茨厂街</span></a></li>
+                <li><a href="assets/kl-negara.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/kl-negara.jpg" alt=""><span>国家清真寺</span></a></li>
+              </ol>
+              <p class="kicker">老城 · 备选路线</p>
+              <h3>从独立广场往南走</h3>
+              <p>这四处可以串成一条老城散步路线。我们那天上午去了双子塔，中午才到茨厂街吃饭。</p>
+              <details class="old-town-credits">
+                <summary>照片来源 · Wikimedia Commons</summary>
+                <div><a href="https://commons.wikimedia.org/wiki/File:Dataran_Merdeka,_Kuala_Lumpur_(1).jpg">独立广场</a> · Radosław Botev · <a href="https://creativecommons.org/licenses/by/3.0/pl/">CC BY 3.0 PL</a></div>
+                <div><a href="https://commons.wikimedia.org/wiki/File:Central_Market,_Kuala_Lumpur.jpg">中央艺术坊</a> · Wee Hong · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div>
+                <div><a href="https://commons.wikimedia.org/wiki/File:Petaling_Street,_Kuala_Lumpur_2025.jpg">茨厂街</a> · Diviana Jackson · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+                <div><a href="https://commons.wikimedia.org/wiki/File:Masjid_Negara.jpg">国家清真寺</a> · Graeme Maclean · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></div>
+                缩略图按版面裁切，沿用各自的原图许可。
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="city-map" aria-label="吉隆坡市区地点示意图">
+          <div class="city-bar">
+            <h2>地点方位</h2>
+            <span>点地名，翻看手记</span>
+          </div>
+          <div class="chart" role="group" aria-label="选择地点">
+            <div class="map-sheet">
+              <img loading="lazy" src="assets/kl-centre.png" alt="吉隆坡市中心的 OpenStreetMap 地图截图">
+              <button class="bukit" aria-controls="post-bukit" aria-pressed="true"><span>武吉免登</span></button>
+              <button class="towers" aria-controls="post-towers" aria-pressed="false"><span>双子塔</span></button>
+              <button class="park" aria-controls="post-park" aria-pressed="false"><span>城中城公园</span></button>
+              <button class="durian-bros" aria-controls="post-durian-bros" aria-pressed="false"><span>榴莲兄弟</span></button>
+              <button class="petaling" aria-controls="post-luck-bros" aria-pressed="false"><span>茨厂街</span></button>
+              <button class="merdeka" aria-controls="post-merdeka" aria-pressed="false"><span>独立广场</span></button>
+            </div>
+          </div>
+          <p class="map-source">
+            <span>点茨厂街查看 Luck Bros，点独立广场查看老城路线。</span>
+            <span><a href="https://www.openstreetmap.org/#map=16/3.152/101.704" target="_blank" rel="noopener noreferrer">查看原图</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 贡献者</a></span>
+          </p>
+        </section>
+      </div>
+
+      <section class="note" id="kl-arrival">
+        <div class="heading">
+          <p class="kicker">05.07 &nbsp; / &nbsp; 斗湖 → 吉隆坡</p>
+          <h2>从机场经布城进市区</h2>
+          <p>这趟进出吉隆坡用到两个航站楼。今天从斗湖飞来，抵达 T2。明天飞福州，出发在 T1。</p>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li>
+              <time>12:15</time>
+              <h3>从斗湖机场起飞</h3>
+              <p>早上在仙本那退房，坐车回斗湖。这一程飞过海，离开沙巴，去马来西亚的最后一站。</p>
+              <a class="external" href="#sp-flight">从仙本那去斗湖机场 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+            <li>
+              <time>14:55</time>
+              <h3>抵达吉隆坡国际机场 T2</h3>
+              <p>我在机场和市区之间的地图上，特意圈了布城。粉红清真寺就在布城湖边，计划把这一站留在进城途中。</p>
+            </li>
+            <li>
+              <span>下午</span>
+              <h3>从布城到市区，去酒店放行李</h3>
+              <p>酒店在吉隆坡塔北边。从酒店往南是武吉免登，留到晚上看夜景。往东是双子塔，第二天早上再去。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="note" id="kl-evening">
+        <div class="heading">
+          <p class="kicker">05.07 &nbsp; / &nbsp; 武吉免登</p>
+          <h2>天黑以后，去看街灯</h2>
+          <p>这一晚的照片里，单轨列车在上面跑，底下是人群、红色的车和一条条明黄色的斑马线。</p>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li>
+              <span>入夜</span>
+              <h3>武吉免登的十字路口</h3>
+              <p>手写地图上，柏威年在武吉免登路口的北边，阿罗街在西边。拍街景时，我给同一个路口留了两个角度，一张在人群里，一张从高处往下看。</p>
+              <figure>
+                <div class="photo-pair">
+                  <button class="photo" data-photo="5-2"><img loading="lazy" src="assets/rolls/5-2.webp" alt="广告牌下穿过路口的人群"></button>
+                  <button class="photo" data-photo="5-3"><img loading="lazy" src="assets/rolls/5-3.webp" alt="从高处看红色汽车经过黄色斑马线"></button>
+                </div>
+                <figcaption>武吉免登 &nbsp; / &nbsp; 街边与高处</figcaption>
+              </figure>
+            </li>
+            <li>
+              <span>美食</span>
+              <h3>肉骨茶和榴莲</h3>
+              <p>那晚吃了肉骨茶，配油条和青菜。榴莲是在阿罗街附近的榴莲兄弟吃的。猫山王、黑刺、红虾，每盘都插着一面写了品种的小旗子。</p>
+              <figure>
+                <div class="photo-pair kl-food">
+                  <button class="photo" data-photo="5-7"><img loading="lazy" src="assets/rolls/5-7.webp" alt="肉骨茶、油条和一盘青菜"></button>
+                  <button class="photo" data-photo="5-6"><img loading="lazy" src="assets/rolls/5-6.webp" alt="榴莲摊上分盘摆放的不同品种榴莲"></button>
+                </div>
+                <figcaption>左图 · 肉骨茶 &nbsp; / &nbsp; 右图 · 榴莲兄弟 Durian Bros</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="note" id="kl-morning">
+        <div class="heading">
+          <p class="kicker">05.08 &nbsp; / &nbsp; KLCC → 茨厂街</p>
+          <h2>去公园看双子塔</h2>
+          <p>上午在市区走走，中午要回酒店退房。把双子塔和城中城公园放在一起，隔着水池就能拍到两座塔。</p>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li>
+              <span>早上</span>
+              <h3>沿着城中城公园的水池散步</h3>
+              <p>远看是雾里的双子塔，两座楼之间架着一条空中连廊。水池里有几只银色的海豚，拉近镜头，身后的高楼就都藏进了树丛。</p>
+              <figure>
+                <div class="photo-pair kl-park">
+                  <button class="photo" data-photo="5-4"><img loading="lazy" src="assets/rolls/5-4.webp" alt="从公园水池边仰望双子塔和空中连廊"></button>
+                  <button class="photo" data-photo="5-5"><img loading="lazy" src="assets/rolls/5-5.webp" alt="树影下跃出水面的海豚喷泉"></button>
+                </div>
+                <figcaption>城中城公园 &nbsp; / &nbsp; 同一片水池的远景与近景</figcaption>
+              </figure>
+            </li>
+            <li>
+              <span>中午</span>
+              <h3>退房后，去茨厂街吃打抛饭</h3>
+              <p>去机场前，我们在 Luck Bros Kopi 茨厂街店吃了这趟旅行的最后一顿午饭。三盘打抛饭排在一起，每盘都盖着一颗煎蛋。</p>
+              <figure class="kl-lunch">
+                <button class="photo" data-photo="5-8"><img loading="lazy" src="assets/rolls/5-8.webp" alt="三盘配着煎蛋、黄瓜和酱料的午饭"></button>
+                <figcaption>13:03 &nbsp; Luck Bros Kopi · 打抛饭</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="note" id="kl-flight">
+        <div class="heading">
+          <p class="kicker">05.08 &nbsp; / &nbsp; 吉隆坡 → 福州</p>
+          <h2>从 T1 飞回福州</h2>
+          <p>这趟飞机从 T1 出发。我在行程单上把它和昨天落地的 T2 分开标了出来。</p>
+        </div>
+        <div class="body-copy">
+          <ol class="schedule">
+            <li><span>午后</span><h3>从市区前往吉隆坡国际机场 T1</h3></li>
+            <li><time>17:45</time><h3>从吉隆坡起飞</h3></li>
+            <li><time>22:30</time><h3>抵达福州长乐国际机场</h3>
+              <a class="external" href="#album">回看马来西亚五月影集 <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#cover"><b lang="en">MYS</b><span>马来西亚旅行手记</span></a>
+      <a class="top-link" href="#kuala-lumpur">回到顶部 <svg aria-hidden="true"><use href="#up"/></svg></a>
+    </footer>
+  </div>
+  <script>
+    const homeTitle = document.title;
+    const theme = document.querySelector('meta[name="theme-color"]');
+    function syncPage() {
+      const guide = document.getElementById(location.hash.slice(1))?.closest('.guide-page');
+      document.title = guide ? guide.dataset.title + ' · 马来西亚旅行手记' : homeTitle;
+      theme.content = guide ? '#fbfaf7' : '#131d41';
+      document.querySelector('#viewer').close();
+    }
+    window.addEventListener('hashchange', syncPage);
+    window.addEventListener('DOMContentLoaded', syncPage);
+
+    for (const overview of document.querySelectorAll('.city-overview')) {
+      const pins = overview.querySelectorAll('.chart button');
+      const [previousPost, nextPost] = overview.querySelectorAll('.page-turn button');
+      let selectedPost = 0;
+      function showPost(index) {
+        selectedPost = (index + pins.length) % pins.length;
+        pins.forEach((pin, i) => {
+          const selected = i === selectedPost;
+          pin.setAttribute('aria-pressed', String(selected));
+          document.getElementById(pin.getAttribute('aria-controls')).hidden = !selected;
+        });
+      }
+      pins.forEach((pin, i) => pin.addEventListener('click', () => showPost(i)));
+      previousPost.addEventListener('click', () => showPost(selectedPost - 1));
+      nextPost.addEventListener('click', () => showPost(selectedPost + 1));
+    }
+  </script>
+</body>
+</html>

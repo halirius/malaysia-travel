@@ -1,0 +1,393 @@
+/* 城市手记共用的布局 */
+.city-guide {
+  --accent: #163e8b;
+  --tint: #eaf0fb;
+  --pin: #a10f2a;
+  .hero img { object-position: 65% 60%; }
+  .quick-links, .quick-links a, .day-links, .day-links a, .city-bar, .page-turn {
+    display: flex;
+    align-items: center;
+  }
+  .quick-links { gap: 20px; flex-shrink: 0; font-size: 14px; }
+  .quick-links a { gap: .45em; }
+  .quick-links a:first-child {
+    padding: .58em 1em;
+    border-radius: 32px;
+    color: var(--accent);
+    background: var(--tint);
+    font-weight: 600;
+  }
+  .quick-links svg { color: var(--accent); }
+  .quick-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  .day-links {
+    margin-block: 14px clamp(26px, 2.65vw, 42px);
+    gap: clamp(22px, 2.75vw, 42px);
+  }
+  .day-links a {
+    gap: .6em;
+    font-size: clamp(14px, 1.08vw, 17px);
+    color: var(--text);
+    padding-block: 8px;
+  }
+  .day-links time { color: var(--accent); font: 700 1em/1.4 Arial, sans-serif; letter-spacing: .035em; }
+  .day-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+
+  .city-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 4.2%;
+    margin-bottom: clamp(46px, 5vw, 80px);
+  }
+  .city-bar { height: 36px; margin-bottom: 12px; justify-content: space-between; }
+  .city-bar h2 { width: auto; margin: 0; font-size: clamp(22px, 1.72vw, 28px); }
+  .city-bar span, .city-map p, figcaption {
+    color: var(--muted);
+    font-size: clamp(13px, .97vw, 15px);
+    line-height: 1.7;
+  }
+  .page-turn { gap: 6px; }
+  .page-turn button {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    color: var(--accent);
+    background: var(--tint);
+    border-radius: 50%;
+  }
+  .page-turn svg { width: 16px; height: 16px; stroke-width: 2; }
+  .page-turn button:first-child svg { transform: rotate(180deg); }
+  .page-turn button:hover { background: var(--accent); color: white; }
+  .photo {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: #eeeae4;
+    cursor: zoom-in;
+  }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+  .photo:hover img { transform: scale(1.04); }
+  .postcards .kicker { margin-top: 14px; color: var(--pin); }
+  .postcards h3 { margin: 4px 0 7px; font-size: clamp(20px, 1.65vw, 26px); }
+  .postcards article p:last-of-type {
+    font-size: clamp(14px, 1.08vw, 17px);
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .city-map { container-type: inline-size; min-width: 0; }
+  .city-map .map-source {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    margin-top: 9px;
+    font-size: 12.5px;
+  }
+  .map-source a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #beb7ae; }
+  .map-source a:hover { color: var(--accent); }
+
+  /* 截图与点位共用一个坐标系。窄屏裁掉两侧，保持地图比例。 */
+  .chart {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 800 / 430;
+    min-height: min(300px, 78cqi);
+    background: #e4eceb;
+    font-size: clamp(13px, 1.8cqi, 15px);
+    --dot: 12px;
+    --gap: 8px;
+  }
+  .map-sheet {
+    position: absolute;
+    height: 100%;
+    aspect-ratio: 1440 / 774;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .chart img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .region-map {
+    position: absolute;
+    z-index: 1;
+    top: 4%;
+    left: 2.3%;
+    width: 37%;
+    aspect-ratio: 524 / 320;
+    border-radius: 9px;
+    overflow: hidden;
+    outline: 2px solid #fffc;
+    box-shadow: 0 2px 10px #15354f45;
+    font-size: .93em;
+  }
+
+  /* 圆点中心对准地点，文字按可用空间向不同方向展开。 */
+  .chart :is(button, .airport, .city-ref) {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: var(--gap);
+    white-space: nowrap;
+    translate: calc(var(--dot) / -2) -50%;
+    --marker: var(--pin);
+  }
+  .chart :is(button, .airport, .city-ref)::before {
+    content: "";
+    box-sizing: border-box;
+    width: var(--dot);
+    height: var(--dot);
+    background: var(--marker);
+    border: 2px solid white;
+    box-shadow: 0 1px 4px #16253a77;
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .chart :is(button, .airport, .city-ref) > span {
+    display: flex;
+    align-items: center;
+    gap: .3em;
+    border-radius: 20px;
+    padding: .5em .78em;
+    line-height: 1.25;
+    font-weight: 600;
+    background: #fffffff5;
+    box-shadow: 0 1px 5px #14283c3d;
+    z-index: 1;
+  }
+  .chart :is(button, .airport, .city-ref)::after {
+    position: absolute;
+    content: "";
+    inset: calc(50% - 1px) 8px auto;
+    height: 2px;
+    background: var(--marker);
+  }
+  .chart :is(.street, .beach, .city-ref, .pompom, .mabul, .park) {
+    flex-direction: row-reverse;
+    translate: calc(-100% + var(--dot) / 2) -50%;
+  }
+  .chart :is(.timba, .jetty, .towers, .bukit, .seafood) {
+    flex-direction: column;
+    translate: -50% calc(var(--dot) / -2);
+  }
+  .chart :is(.towers, .bukit) {
+    flex-direction: column-reverse;
+    translate: -50% calc(-100% + var(--dot) / 2);
+  }
+  .chart :is(.timba, .jetty, .towers, .bukit, .seafood)::after {
+    inset: 8px auto 8px calc(50% - 1px);
+    width: 2px;
+    height: auto;
+  }
+  .chart button:hover > span { color: var(--accent); background: var(--tint); }
+  .chart button[aria-pressed=true] { --marker: var(--accent); }
+  .chart button[aria-pressed=true] > span { background: var(--accent); color: white; }
+  .chart .airport, .chart .city-ref { --marker: #26364d; }
+  .airport svg { fill: var(--accent); transform: rotate(16deg); stroke: none; }
+  .chart .city-ref { font-size: .9em; --dot: 9px; --gap: 4px; }
+  .chart .city-ref > span { padding: .28em .6em; }
+
+  /* 按 OpenStreetMap 各截图的像素位置换算百分比。 */
+  .island { left: 16.33%; top: 22.37%; }
+  .city-ref { left: 83.18%; top: 71.77%; }
+  .street { left: 61.02%; top: 29.64%; }
+  .beach { left: 48.62%; top: 56.95%; }
+  .airport { left: 49.68%; top: 68.57%; }
+
+  @container (min-width: 560px) {
+    .region-map { width: 30%; }
+  }
+  @container (max-width: 500px) {
+    .chart { --gap: 5px; --dot: 10px; font-size: 12.5px; }
+    .chart :is(button, .airport) > span { padding: .56em .7em; }
+    .chart .city-ref { font-size: 11px; }
+    .chart .island > span { padding: .37em .64em; }
+  }
+
+  .heading .external { margin-top: 16px; }
+  .schedule { list-style: none; }
+  .schedule li { position: relative; padding-left: 5.4em; }
+  .schedule li + li { margin-top: 2.35em; }
+  .schedule li > :first-child {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1.85;
+  }
+  .schedule time { font-family: Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .035em; }
+  .schedule li:not(:last-child)::before {
+    position: absolute;
+    content: "";
+    width: 1px;
+    top: 2.4em;
+    bottom: -1.65em;
+    left: 1.24em;
+    background: var(--line);
+  }
+  .schedule figure { margin: 1em 0 0; }
+  .photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .with-film { grid-template-columns: 1.39fr 1fr; }
+  .with-film .photo:last-child { aspect-ratio: auto; height: 100%; position: relative; background: #090909; }
+  .with-film .photo:last-child img { position: absolute; inset: 0; object-fit: contain; }
+  figcaption { margin-top: 6px; }
+  :is(#kk-flight, #sp-flight, #kl-flight) .schedule li + li { margin-top: 1.65em; }
+  :is(#kk-flight, #sp-flight, #kl-flight) .schedule li::before { top: 2.1em; bottom: -1.28em; }
+
+  @media (max-width: 1020px) {
+    .quick-links { gap: 12px; }
+    .city-overview { grid-template-columns: 36% minmax(0,1fr); gap: 3%; }
+  }
+  @media (max-width: 800px) {
+    .lead { gap: 12px; }
+    .quick-links { gap: 20px; }
+    .city-overview { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .city-map { grid-row: 1; }
+    .postcards article:not([hidden]) { display: flow-root; }
+    .postcards .photo { float: left; width: 45%; margin-right: 4%; }
+    .postcards .kicker { margin-top: 0; }
+    .page-turn button { width: 36px; height: 36px; }
+    .day-links { justify-content: space-between; gap: 4px; }
+  }
+  @media (max-width: 540px) {
+    .hero img { object-position: 85% 50%; }
+    .day-links { margin-block: 14px 22px; }
+    .day-links a { flex-direction: column; align-items: start; gap: 4px; font-size: 14px; }
+    .quick-links { font-size: 13px; }
+    .postcards .photo { width: 100%; margin: 0 0 13px; float: none; }
+    .postcards article p:last-of-type { font-size: 15px; }
+    .schedule li { padding-left: 0; }
+    .schedule li > :first-child { position: static; display: block; margin-bottom: 3px; font-size: 14px; }
+    .schedule li:not(:last-child)::before { display: none; }
+    .schedule li + li { margin-top: 1.75em; }
+    .schedule h3 { font-size: 1.14em; }
+    .photo-pair { gap: 7px; }
+    .photo-pair .photo { border-radius: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo img { transition: none; }
+  }
+}
+
+#kk {
+  .chart .seafood { left: 58.72%; top: 35.94%; }
+  #post-seafood .external { margin-top: 8px; }
+  /* 刺天堂与码头在这张底图上相距约 3 像素，共用定位点，标签分别向右和向上展开。 */
+  .chart .durian { left: 61.88%; top: 25.59%; }
+  .chart .pier {
+    --stem: clamp(18px, 3cqi, 23px);
+    left: 61.84%;
+    top: 25.18%;
+    translate: -50% calc(-100% - var(--stem));
+  }
+  .chart .pier::before { display: none; }
+  .chart .pier::after {
+    inset: 100% auto auto calc(50% - 1px);
+    width: 2px;
+    height: var(--stem);
+  }
+  .durian-pair .photo { width: 100%; aspect-ratio: 3 / 4; margin: 0; float: none; }
+  .postcards .durian-pair { gap: 6px; margin-bottom: 12px; }
+  .postcards .durian-pair .photo { border-radius: 9px; }
+  #post-durian .kicker { margin-top: 0; }
+  .shop-credit {
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: #beb7ae;
+    text-underline-offset: 3px;
+  }
+  .shop-credit:hover { color: var(--accent); }
+  #post-durian .shop-credit { display: inline-block; font-size: 12px; margin-top: 8px; }
+  @media (min-width: 541px) and (max-width: 800px) {
+    .postcards .durian-pair { float: left; width: 45%; margin-right: 4%; }
+  }
+}
+
+#semporna {
+  --accent: #08645f;
+  --tint: #e1f1ed;
+  .hero img { object-position: 28% 48%; }
+  .hero::after {
+    background: linear-gradient(45deg, #031f30ad, transparent 39%), linear-gradient(0deg, #061c3038, transparent 50%);
+  }
+  .map-sheet { aspect-ratio: 1320 / 710; }
+  .jetty { left: 32.85%; top: 34.78%; }
+  .pompom { left: 60.45%; top: 10.80%; }
+  .mataking { left: 69.78%; top: 14.81%; }
+  .timba { left: 66.67%; top: 19.14%; }
+  .mabul { left: 34.70%; top: 82.80%; }
+  .kapalai { left: 41.10%; top: 87.95%; }
+  @container (max-width: 500px) {
+    .map-sheet { left: 46%; }
+  }
+  @container (max-width: 365px) {
+    .chart { min-height: 67cqi; }
+    .chart button > span { padding-inline: .55em; }
+    .chart .timba { --gap: 9px; }
+  }
+  .underwater { grid-template-columns: 1fr 3.06fr; }
+  .underwater .photo:first-child { aspect-ratio: 1072 / 1900; }
+  .underwater .photo:last-child { aspect-ratio: auto; position: relative; }
+  .underwater .photo:last-child img { position: absolute; inset: 0; object-fit: contain; }
+  .supper { max-width: 300px; width: 65%; }
+  .supper .photo { aspect-ratio: 3 / 4; }
+  @media (max-width: 540px) {
+    .hero img { object-position: 10% 55%; }
+    .hero-title { bottom: 10%; }
+  }
+}
+
+#kuala-lumpur {
+  --accent: #95431d;
+  --tint: #f6e9dd;
+  .hero img { object-position: 90% 17%; }
+  .hero::after {
+    background: linear-gradient(33deg, #080c25dc, #0d123881 24%, transparent 56%);
+  }
+  .map-sheet { aspect-ratio: 1720 / 924; }
+  .towers { left: 70.78%; top: 20.80%; }
+  .park { left: 79.23%; top: 31.71%; }
+  .bukit { left: 70.41%; top: 80.52%; }
+  .durian-bros { left: 60.26%; top: 91.04%; }
+  .petaling { left: 32.55%; top: 84.9%; }
+  .merdeka { left: 22.17%; top: 64.40%; }
+  #post-towers img { object-position: center top; }
+  .kl-food .photo, .kl-lunch .photo { aspect-ratio: 4 / 3; }
+  .kl-lunch { max-width: 470px; }
+  .kl-park { grid-template-columns: 1fr 2.25fr; }
+  .kl-park .photo:first-child { aspect-ratio: 1267 / 1900; }
+  .old-town {
+    list-style: none;
+    counter-reset: stop;
+    padding: 0;
+    margin: 0 0 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    color: var(--accent);
+    font-size: clamp(14px, 1.2vw, 18px);
+  }
+  .old-town li { counter-increment: stop; }
+  .old-town a { display: block; color: inherit; text-decoration: none; cursor: zoom-in; }
+  .old-town img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 9px; }
+  .old-town span { display: flex; align-items: center; gap: .55em; margin-top: 5px; }
+  .old-town span::before {
+    content: counter(stop, decimal-leading-zero);
+    font: italic 1.25em Georgia, serif;
+  }
+  .old-town-credits { margin-top: 12px; font-size: 13px; line-height: 1.9; color: #69554b; }
+  .old-town-credits summary { cursor: pointer; }
+  .old-town-credits a { color: var(--accent); text-decoration: underline; }
+  @media (min-width: 541px) and (max-width: 800px) {
+    .old-town { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 540px) {
+    .hero img { object-position: 55% 50%; }
+    .old-town { margin-bottom: 13px; font-size: 16px; }
+  }
+}
